@@ -11,8 +11,8 @@ def fr(f,t):
     return np.frombuffer(r,dtype=np.uint8).astype(np.float32) if len(r)==72*128 else None
 shots=[]
 for m in re.finditer(r"\{from:'(\w+)'(.*?)(?=\n\s*\{from:|\Z)",open(shf,encoding='utf-8').read(),re.S):
-    k,body=m.group(1),m.group(2); at=re.search(r"\bat:([\d.]+)",body); img=re.search(r"img:'(\w+)'",body)
-    shots.append({'k':k,'t0':float(at.group(1)) if at else L[k]['s'],'img':img.group(1) if img else '','vid':bool(re.search(r"\bvid:1",body))})
+    k,body=m.group(1),m.group(2); at=re.search(r"\bat:([\d.]+)",body); off=re.search(r"\boff:([\d.]+)",body); img=re.search(r"img:'(\w+)'",body)
+    shots.append({'k':k,'t0':float(at.group(1)) if at else L[k]['s']+(float(off.group(1)) if off else 0),'img':img.group(1) if img else '','vid':bool(re.search(r"\bvid:1",body))})
 bad=0; n=0
 for i,s in enumerate(shots):
     if not s['vid']: continue
