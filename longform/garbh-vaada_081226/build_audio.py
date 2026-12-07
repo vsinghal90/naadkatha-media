@@ -39,6 +39,15 @@ while x<S(59):
     for off,a in [(0,1),(0.28,.65)]:
         st=int((x+off)*SR); th=thump(); e=min(N,st+len(th)); hb[st:e]+=th[:e-st]*a*g
     x+=1.2 if x<S(48) else 0.75
+
+# v3 music arc: soft pad on Sa+Pa+Sa', gain follows the story
+def padtone(f):
+    ph=2*np.pi*f*T; return (np.sin(ph)+0.5*np.sin(2*ph+0.3)+0.25*np.sin(3*ph+1.1))*(1+0.003*np.sin(2*np.pi*0.21*T))
+pd=(padtone(sa)+0.7*padtone(sa*1.5)+0.4*padtone(sa*2)+0.6*padtone(sa*1.003)+0.5*padtone(sa*1.5*0.997))
+pd=uniform_filter1d(pd,30)
+keys=[(0,.15),(S(9),.25),(S(26)-1,.3),(S(28),.7),(S(31),.55),(S(37),.65),(S(46),.8),(S(49),.95),(S(53)-0.9,1.1),(S(53)-0.8,0),(S(53),0),(S(53)+0.2,.6),(S(54),.25),(S(59),.15),(S(63),.3),(S(69),.55),(S(73),.75),(N/SR,0)]
+pdg=np.interp(T,[k[0] for k in keys],[k[1] for k in keys]); pd*=pdg
+pd/=np.abs(pd).max()
 mus=np.zeros(N)
 def put(sig,ts,g):
     st=int(ts*SR); e=min(N,st+len(sig))
@@ -61,8 +70,8 @@ def shimmer(dur=2.0):
 for k in (32,40,42,45,53,70): put(shimmer(),S(k)+0.2,0.03)
 env=uniform_filter1d(np.abs(v),int(.3*SR)); speak=uniform_filter1d((env>0.01).astype(float),int(.5*SR))>0
 bed*=uniform_filter1d(np.where(speak,10**(-30/20),10**(-22/20)),int(.4*SR))
-hb*=10**(-20/20); mus*=uniform_filter1d(np.where(speak,10**(-8/20),1.0),int(.15*SR))
-fi=int(3*SR); amb=bed+hb+mus; amb[:fi]*=np.linspace(0,1,fi); amb[-fi:]*=np.linspace(1,0,fi)
+hb*=10**(-20/20); pd*=uniform_filter1d(np.where(speak,10**(-24/20),10**(-17/20)),int(.4*SR)); mus*=uniform_filter1d(np.where(speak,10**(-8/20),1.0),int(.15*SR))
+fi=int(3*SR); dip=1-0.92*np.clip(1-np.abs(T-(S(53)-0.4))/0.45,0,1); amb=(bed+hb+mus+pd)*dip; amb[:fi]*=np.linspace(0,1,fi); amb[-fi:]*=np.linspace(1,0,fi)
 mix=v*0.92+amb; mix/=max(1,np.abs(mix).max()/0.97)
 os.makedirs(OUT,exist_ok=True); sf.write('/tmp/wv/mix.wav',mix,SR)
 m=subprocess.run(['ffmpeg','-hide_banner','-i','/tmp/wv/mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
