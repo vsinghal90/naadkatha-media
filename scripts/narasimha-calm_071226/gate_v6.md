@@ -1,0 +1,7 @@
+# Script gate v6 (7-8 Dec 2026, Gemini app in Chrome 55d2a8a4, Naad Katha notebook; Gemini API key was 429 on all models)
+Hook 93.6 STRONG. Lane katha.
+Rounds: v2 Hindi FAIL (no context for king/Hari, boon after the burst, Lakshmi unexplained, Sharabha line contradicts ending) -> v3/v4 reorder (boon first, king hates Vishnu, tried to kill the son, Lakshmi = Vishnu's wife, conditions broken one by one) -> v4 Hindi FAIL with no high except a misread -> v5/v6 (who keeps saving you, why rage stays, Brahma remembers the Lord came for this boy, "because of you").
+v6 Hindi: FAIL. High: "how did the king get from the pillar to the lap at the doorway" (no carry line). Mediums: who saved him, devtas far away, 21 generations meaning.
+v6 World: FAIL. High: "line 2 never mentioned day/night, doorway or lap" (it does; 3 of 4 readers misheard it, so the 5-condition list is too long to hold by ear). Mediums: Lakshmi, why a child, 21 generations.
+Planned fixes before voice: on-screen 5 lock cards in line 2 that break one by one in line 10 (picture side); line 10 adds "राजा को उठाकर दहलीज़ पर ले गए".
+Sharabha line removed in v6 (it read as contradicting the answer); proposed as its own next Short instead.
