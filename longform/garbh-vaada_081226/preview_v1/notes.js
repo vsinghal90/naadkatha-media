@@ -1,0 +1,1 @@
+window.NOTES=`<b>v1 · 8 Dec</b> · 4:51 · narration Gnani Yashraj (calm) · tanpura, heartbeat, bells and wind all made in code · every picture drawn live in code · EN button switches subtitles · no mp4 yet (comes after your OK on the look)`;
