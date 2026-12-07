@@ -5,3 +5,8 @@ v6 Hindi: FAIL. High: "how did the king get from the pillar to the lap at the do
 v6 World: FAIL. High: "line 2 never mentioned day/night, doorway or lap" (it does; 3 of 4 readers misheard it, so the 5-condition list is too long to hold by ear). Mediums: Lakshmi, why a child, 21 generations.
 Planned fixes before voice: on-screen 5 lock cards in line 2 that break one by one in line 10 (picture side); line 10 adds "राजा को उठाकर दहलीज़ पर ले गए".
 Sharabha line removed in v6 (it read as contradicting the answer); proposed as its own next Short instead.
+
+## v7/v8 (8 Dec 12:45 AM IST): owner asked for the AFTERMATH ONLY (no pillar burst, no vadh scene; crowded part skipped)
+v7 Hindi: FAIL on mediums/jumps only, no high (why rage continued, 2->3 how the king died). Fixed in v8.
+v8 World: no high; mediums (who are the gods, why Lakshmi, 21 generations) + jumps 2->3 (what triggered him to appear: the pillar part, left out on purpose) and 4->5.
+New text beats used (Bhagavata 7.9.15 "your fearsome form does not scare me", 7.10.4 "I am not a trader").
