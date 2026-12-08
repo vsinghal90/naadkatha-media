@@ -2,8 +2,8 @@
 import json,os,subprocess,re,sys,numpy as np,soundfile as sf
 from scipy.ndimage import uniform_filter1d
 B=os.path.dirname(os.path.abspath(__file__)); VO=sys.argv[1]; OUT=sys.argv[2]; SR=44100
-lines=open(f'{B}/script_v1_hi.txt',encoding='utf-8').read().strip().split('\n')[1:]
-en=open(f'{B}/script_v1_en.txt',encoding='utf-8').read().strip().split('\n')[1:]
+lines=open(f'{B}/script_v2_hi.txt',encoding='utf-8').read().strip().split('\n')[1:]
+en=open(f'{B}/script_v2_en.txt',encoding='utf-8').read().strip().split('\n')[1:]
 CH={1:'सवाल',2:'तीन ग्रंथ',9:'पहली रात',16:'महीने',26:'सातवाँ महीना',31:'याद',37:'वादा',48:'जन्म',59:'चार जगहें',69:'कथा'}
 LONG={2,9,16,26,31,37,48,59,65,69,63,10,24}
 tl=[];t=0.6;out=[np.zeros(int(.6*SR))]
