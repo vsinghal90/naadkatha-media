@@ -13,3 +13,6 @@ New text beats used (Bhagavata 7.9.15 "your fearsome form does not scare me", 7.
 
 ## v9 (8 Dec 12:50 AM IST): owner "cut the script to krodh shant in the first 1/2 seconds": rage that won't calm starts at line 2; backstory moved to line 6 as the reason the form appeared for Prahlad.
 v9 Hindi reader: one high (how the king died / how Vishnu became this form) -> line 2 now says "राजा हिरण्यकशिपु को मारकर भी"; jump 5->6 (backstory after the action) is the intended mid-video reveal. Mediums as before.
+
+## Template T1 (TEST, owner pick 8 Dec 11:02 AM IST via another thread)
+v9 tagged "template: T1". Fit: raging form clip + question at 0.0, stakes (no one can go near) by ~0:08, reveals Lakshmi / child sent / father's cruelty / calm, answer (line 10) ~0:40 to 0:50. To add at build: why-it-matters-today in the Aha + match-cut last frame to the opening roar. After posting log IG hold@3s and 7-day full watches.
