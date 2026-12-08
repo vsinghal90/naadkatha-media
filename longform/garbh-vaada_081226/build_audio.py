@@ -72,6 +72,21 @@ env=uniform_filter1d(np.abs(v),int(.3*SR)); speak=uniform_filter1d((env>0.01).as
 bed*=uniform_filter1d(np.where(speak,10**(-30/20),10**(-22/20)),int(.4*SR))
 hb*=10**(-20/20); pd*=uniform_filter1d(np.where(speak,10**(-24/20),10**(-17/20)),int(.4*SR)); mus*=uniform_filter1d(np.where(speak,10**(-8/20),1.0),int(.15*SR))
 fi=int(3*SR); dip=1-0.92*np.clip(1-np.abs(T-(S(53)-0.4))/0.45,0,1); amb=(bed+hb+mus+pd)*dip; amb[:fi]*=np.linspace(0,1,fi); amb[-fi:]*=np.linspace(1,0,fi)
+SC=sys.argv[3] if len(sys.argv)>3 else None
+if SC:
+    import soundfile as _sf
+    sc,_r=_sf.read(SC); sc=sc.mean(1) if sc.ndim>1 else sc
+    sc=np.pad(sc,(0,max(0,N-len(sc))))[:N]; sc/=np.abs(sc).max()
+    sc*=uniform_filter1d(np.where(speak,10**(-9/20),10**(0/20)),int(.5*SR))
+    amb=(hb+mus*0.7+sc)*dip
+    # voice margin guard: in speech, keep bed >=13 dB under the voice (0.4 s windows, glided, never boosts)
+    from scipy.signal import butter,sosfilt
+    bp=butter(4,[300,3400],'bandpass',fs=SR,output='sos'); W=int(.4*SR)
+    ve=np.sqrt(np.maximum(uniform_filter1d(sosfilt(bp,v*0.92)**2,W),0))+1e-9; be=np.sqrt(np.maximum(uniform_filter1d(sosfilt(bp,amb)**2,W),0))+1e-9
+    g=np.minimum(1,(ve/be)/10**(13/20)); g=np.where(speak,g,1.0)
+    from scipy.ndimage import minimum_filter1d
+    g=uniform_filter1d(minimum_filter1d(g,int(.6*SR)),int(.3*SR)); amb*=g; amb[:fi]*=np.linspace(0,1,fi); amb[-fi:]*=np.linspace(1,0,fi)
+    sf.write('/tmp/wv/bed_stem.wav',amb,SR); sf.write('/tmp/wv/voice_stem.wav',v*0.92,SR)
 mix=v*0.92+amb; mix/=max(1,np.abs(mix).max()/0.97)
 os.makedirs(OUT,exist_ok=True); sf.write('/tmp/wv/mix.wav',mix,SR)
 m=subprocess.run(['ffmpeg','-hide_banner','-i','/tmp/wv/mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
