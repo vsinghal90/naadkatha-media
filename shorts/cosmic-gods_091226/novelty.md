@@ -1,0 +1,7 @@
+Novelty: 60%
+Crowded: yes (theme). "NASA saw Vishnu/Shiva in space" YT 2.3M, 4.4M, 0.9M; IG #sheshnag mahadi_vision2 3M "whole universe on a serpent's hood", priyanshshukla_07 236K "why can't we see Sheshnaag in the sky", thevedicvariable 49K "where is Shesh Naag"; #cosmicshiva AI giant-Shiva reels 300K-850K. Same-payoff check: nobody pairs real objects honestly (pulsar beat, hourglass nebula, unseen mass) and nobody shows the Shishumara star-body.
+Story or angle new: yes (angle: honest wonder, "ideas from the texts found in the sky", not "NASA proved God"; story: Shishumara star-body of Vishnu)
+Only we show: the real pulsar beat, the damru-shaped star, Vishnu's star-body
+Axes: angle (honest analogy, debunks fake-NASA genre), fact (33.7 ms pulsar, hourglass nebula MyCn18, Shishumara mapping, earth like a mustard seed), visual (fully code-drawn real physics), sound (beat synthesised from the real pulsar period)
+Own-channel overlap: Crab damru darshan posted 28 Nov (YT 8juAMgw0tu0). This one adds beat+shape pairing and is a different lane (explainer), but the Crab opening repeats our own visual: use the pulsar beat + code drawing, not the Hubble zoom.
+Beat the best (plan): vs mahadi_vision2 3M (storytelling 55, visuals 70, narration 60, sound 55); priyanshshukla_07 236K (50/45/60/45); "NASA ne dekha Vishnu" 2.3M (40/40/55/40). Ours planned 75/80/75/80. PASS on plan, re-score on the cut.

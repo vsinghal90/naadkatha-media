@@ -1,0 +1,59 @@
+# Own score for "gods in the sky": tanpura drone, pads per act, damru hits, pulsar buzz (real 33.7 ms period), bells on reveals.
+import numpy as np, soundfile as sf, json
+SR=48000; TL=json.load(open('../vo/timeline.json')); TOT=TL['total']; N=int(TOT*SR); t=np.arange(N)/SR
+L={l['n']:l for l in TL['lines']}; T=lambda n:L[n]['start']
+out=np.zeros((N,2))
+def add(x,start,pan=0.0,g=1.0):
+    i=int(start*SR); x=x[:max(0,N-i)]
+    out[i:i+len(x),0]+=x*g*(1-pan)*0.5*2**0.5; out[i:i+len(x),1]+=x*g*(1+pan)*0.5*2**0.5
+def env(n,a,r): e=np.ones(n); A=int(a*SR); R=int(r*SR); e[:A]=np.linspace(0,1,A); e[-R:]=np.linspace(1,0,R); return e
+f0=146.83 # D3 Sa
+# tanpura: Pa Sa Sa Sa(low) plucks with rich harmonics, every 1.1 s cycle
+def pluck(f,d=3.0):
+    n=int(d*SR); tt=np.arange(n)/SR; x=sum((1/k**1.2)*np.sin(2*np.pi*f*k*tt*(1+0.0007*k))*np.exp(-tt*(0.8+0.25*k)) for k in range(1,14)); return x*np.minimum(1,tt*80)
+seq=[f0*1.5/2,f0,f0,f0/2]
+k=0; s=0.0
+while s<TOT:
+    add(pluck(seq[k%4]),s,pan=[-.3,.2,.3,-.1][k%4],g=0.045); s+=0.55; k+=1
+# pads per act
+def pad(freqs,dur,bright=1.0):
+    n=int(dur*SR); tt=np.arange(n)/SR; x=np.zeros(n)
+    for f in freqs:
+        for d in (-0.15,0,0.17): x+=np.sin(2*np.pi*(f+d)*tt+np.random.rand()*6)*(1+0.3*np.sin(tt*0.3))
+        x+=0.25*bright*np.sin(2*np.pi*2*f*tt)
+    return x/len(freqs)*env(n,2.5,2.5)
+np.random.seed(3)
+add(pad([f0,f0*1.2,f0*1.5],T(7)+0.5),0,g=0.05)                       # act 1: D minor colour
+add(pad([f0/2,f0*0.75,f0],T(11)-T(7)+1.0,0.5),T(7)-0.5,g=0.06)       # act 2: deep
+add(pad([f0,f0*1.26,f0*1.5,f0*2],TOT-T(11)+0.5,1.4),T(11)-0.3,g=0.055) # act 3: bright major
+# pulsar buzz: click train at the real Crab period (33.7 ms), band-limited
+def buzz(dur):
+    n=int(dur*SR); x=np.zeros(n); P=int(0.0337*SR)
+    click=np.exp(-np.arange(200)/25)*np.sin(np.arange(200)*0.9); 
+    for i in range(0,n-200,P): x[i:i+200]+=click
+    return x*env(n,0.3,0.8)
+add(buzz(T(4)),0,g=0.22); add(buzz(TOT-T(15)+0.2),T(15)-0.4,g=0.2); add(buzz(4),T(6),g=0.08)
+# damru hit: two-membrane drum + rattle
+def dhak(p=1.0):
+    n=int(0.6*SR); tt=np.arange(n)/SR; f=190*p*(1+0.6*np.exp(-tt*30))
+    x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*9)+0.5*np.sin(2*np.pi*np.cumsum(f*1.48)/SR)*np.exp(-tt*12)
+    x+=0.25*np.random.randn(n)*np.exp(-tt*25); return x
+for b in [0.15,0.75,1.35,1.95,2.55]: add(dhak(),b,pan=-.1,g=0.26)
+for b in [10.73,11.37,12.07]: add(dhak(0.9),b,g=0.3)
+for b in [77.6,78.2,78.8,79.4,80.0]: add(dhak(),b,g=0.35)
+# low boom on the damru shape reveal and the third sign
+def boom(): n=int(2.5*SR); tt=np.arange(n)/SR; return np.sin(2*np.pi*(45+40*np.exp(-tt*6))*tt)*np.exp(-tt*1.6)
+for b in [T(4)+3.4, T(7), T(11)]: add(boom(),b-0.15,g=0.22)
+# bells on reveals
+def bell(f):
+    n=int(4*SR); tt=np.arange(n)/SR; return sum(a*np.sin(2*np.pi*f*r*tt)*np.exp(-tt*dk) for a,r,dk in [(1,1,1.2),(.5,2.76,2),(.3,5.4,3),(.2,8.9,4)])
+for b,f in [(T(4)+3.6,f0*4),(T(7)+0.3,f0*3),(45.4,f0*4),(T(10)+1.2,f0*3),(T(12),f0*4),(T(13)+3.2,f0*6),(T(14)+0.2,f0*4)]: add(bell(f),b,pan=0.2,g=0.08)
+# whoosh when outer stars fly apart, riser into the third sign
+def noise_sweep(dur,up=True):
+    n=int(dur*SR); x=np.random.randn(n); from scipy.signal import butter,sosfilt
+    y=np.zeros(n); seg=int(0.05*SR)
+    for i in range(0,n,seg):
+        fr=i/n if up else 1-i/n; sos=butter(2,[200+3000*fr,400+5000*fr],'bandpass',fs=SR,output='sos'); y[i:i+seg]=sosfilt(sos,x[i:i+seg])
+    return y*env(n,dur*0.6,dur*0.3)
+add(noise_sweep(2.4),T(9)+3.0,g=0.12); add(noise_sweep(2.0),T(11)-2.3,g=0.12)
+out*=0.9/np.abs(out).max(); sf.write('score.wav',out.astype(np.float32),SR); print('ok',TOT)
