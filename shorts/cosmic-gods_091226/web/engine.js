@@ -155,6 +155,13 @@ window.__frame=function(t){
   const bt=beatAt(t,loopBeats);
   let shake=bt*6; X.translate((Math.sin(t*90)*shake)|0,(Math.cos(t*77)*shake)|0);
   {const z=1.06+0.05*Math.sin(t*0.55),r=0.025*Math.sin(t*0.37);X.translate(W/2+18*Math.sin(t*0.45),H/2+14*Math.cos(t*0.33));X.scale(z,z);X.rotate(r);X.translate(-W/2,-H/2);}
+  // v8: punch-in cuts (hard scale steps, 2-frame snap) so the camera grammar is not one continuous drift
+  {const P=[[0,1,540,900],[5.55,1.35,540,900],[T(3)-0.15,1,540,900],[T(4)+4.2,1.2,540,900],[T(5),1,540,900],
+            [T(7)+2.5,1.22,540,620],[T(8),1,540,900],[T(9)+1.6,1.16,540,920],[T(9)+5.55,1,540,920],
+            [T(13)+1.45,1.25,412,760],[T(13)+3.15,1.25,640,560],[T(14)-0.1,1,540,900]];
+   let i=0;while(i+1<P.length&&t>=P[i+1][0])i++;const c=P[i],p=i>0?P[i-1]:c;const k=cl((t-c[0])/0.07);
+   const sc=lerp(p[1],c[1],k),px=lerp(p[2],c[2],k),py=lerp(p[3],c[3],k);
+   X.translate(px,py);X.scale(sc,sc);X.translate(-px,-py);}
   // ---------- ACT 1: damru (0 to T(6)+..)
   if(t<T(7)){
     let z=1+t*0.02; starfield(t,0,0,z,0.01*t,1);
@@ -238,7 +245,12 @@ window.__frame=function(t){
     }
   }
   neardust(t,1);
-  X.setTransform(1,0,0,1,0,0);caption(t);
+  // v8: soft bloom (downscaled copy, blurred, added back) for lit highlights instead of flat glow
+  X.setTransform(1,0,0,1,0,0);
+  if(!window.__bc){window.__bc=document.createElement('canvas');window.__bc.width=270;window.__bc.height=480;}
+  {const b=window.__bc.getContext('2d');b.globalCompositeOperation='copy';b.filter='blur(5px)';b.drawImage(cv,0,0,270,480);
+   X.save();X.globalCompositeOperation='lighter';X.globalAlpha=0.32;X.imageSmoothingQuality='high';X.drawImage(window.__bc,0,0,W,H);X.restore();}
+  caption(t);
   // fade to the loop
   const tot=TL.total; const f=ss(tot-1.0,tot,t); if(f>0){X.setTransform(1,0,0,1,0,0);X.fillStyle=`rgba(3,4,12,${f})`;X.fillRect(0,0,W,H);}
 };

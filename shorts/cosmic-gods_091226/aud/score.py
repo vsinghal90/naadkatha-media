@@ -13,7 +13,7 @@ def pluck(f,d=3.0):
     n=int(d*SR); tt=np.arange(n)/SR; x=sum((1/k**1.2)*np.sin(2*np.pi*f*k*tt*(1+0.0007*k))*np.exp(-tt*(0.8+0.25*k)) for k in range(1,14)); return x*np.minimum(1,tt*80)
 seq=[f0*1.5/2,f0,f0,f0/2]
 k=0; s=0.0
-while s<TOT:
+while s<77.2:
     add(pluck(seq[k%4]),s,pan=[-.3,.2,.3,-.1][k%4],g=0.03); s+=0.55; k+=1
 # pads per act
 def pad(freqs,dur,bright=1.0):
@@ -37,10 +37,16 @@ add(buzz(T(4)),0,g=0.22); add(buzz(TOT-T(15)+0.2),T(15)-0.4,g=0.2); add(buzz(4),
 def dhak(p=1.0):
     n=int(0.6*SR); tt=np.arange(n)/SR; f=190*p*(1+0.6*np.exp(-tt*30))
     x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*9)+0.5*np.sin(2*np.pi*np.cumsum(f*1.48)/SR)*np.exp(-tt*12)
-    x+=0.25*np.random.randn(n)*np.exp(-tt*25); return x
-for b in [0.15,0.75,1.35,1.95,2.55]: add(dhak(),b,pan=-.1,g=0.26)
-for b in [10.73,11.37,12.07]: add(dhak(0.9),b,g=0.3)
-for b in [77.6,78.2,78.8,79.4,80.0]: add(dhak(),b,g=0.35)
+    x+=0.25*np.random.randn(n)*np.exp(-tt*25)
+    from scipy.signal import butter,sosfilt
+    x+=0.6*sosfilt(butter(2,[1100,2200],'bandpass',fs=SR,output='sos'),np.random.randn(n))*np.exp(-tt*90)  # v8 snap
+    tail=np.zeros(int(1.6*SR)); tail[:n]=x; tt2=np.arange(len(tail))/SR
+    sh=np.convolve(tail,np.random.randn(int(1.2*SR))*np.exp(-np.arange(int(1.2*SR))/SR*3.5)*0.02,mode='full')[:len(tail)]
+    tail=tail+sh; tt3=np.arange(len(tail))/SR; tail[:]+=0.5*np.sin(2*np.pi*(40+30*np.exp(-tt3*8))*tt3)*np.exp(-tt3*3)
+    ir=np.random.randn(int(2.4*SR))*np.exp(-np.arange(int(2.4*SR))/SR*2.6); ir/=np.sqrt(np.sum(ir**2))
+    wet=np.convolve(tail,ir)[:len(tail)+int(2.4*SR)]; out_=np.zeros(len(wet)); out_[:len(tail)]+=tail; return out_+0.35*wet
+for b in [0.15,0.75,1.35,1.95,2.55]: add(dhak(),b,pan=-.1,g=0.15)
+for b in [10.73,11.37,12.07]: add(dhak(0.9),b,g=0.22)
 # low boom on the damru shape reveal and the third sign
 def boom(): n=int(2.5*SR); tt=np.arange(n)/SR; return np.sin(2*np.pi*(45+40*np.exp(-tt*6))*tt)*np.exp(-tt*1.6)
 for b in [T(4)+3.4, T(7), T(11)]: add(boom(),b-0.15,g=0.22)
@@ -69,7 +75,29 @@ def strings(freqs,dur,curve):
 #add(strings([f0,f0*1.5,f0*2,f0*2.4],T(11)-T(9)-0.3,lambda u:u**2*np.minimum(1,(1-u)*30)),T(9)+0.3,g=0.06)
 #add(strings([f0,f0*1.26,f0*1.5,f0*2,f0*3],TOT-T(14)+0.3,lambda u:np.minimum(1,u*25)*np.maximum(0,1-u*0.85)),T(14)-0.1,g=0.07)
 add(boom(),T(14)-0.15,g=0.25)
+
+# halo reveal: sub rumble swell with a drop as the unseen halo appears
+def rumble(dur):
+    n=int(dur*SR); tt=np.arange(n)/SR; from scipy.signal import butter,sosfilt
+    x=sosfilt(butter(2,90,'lowpass',fs=SR,output='sos'),np.random.randn(n))*6+np.sin(2*np.pi*38*tt)*0.6
+    return x*np.minimum(1,tt/(dur*0.7))*np.minimum(1,(dur-tt)/0.4)
+add(rumble(4.0),T(9)+1.8,g=0.35); add(boom(),T(9)+5.55,g=0.3)
+# v7: rising sub-sweep under the dark-matter halo reveal (ears v6: audio bed static at 0:44-0:50)
+def subsweep(dur):
+    n=int(dur*SR); tt=np.arange(n)/SR; f=28+50*(tt/dur)**1.5; x=np.sin(2*np.pi*np.cumsum(f)/SR)
+    from scipy.signal import butter,sosfilt
+    air=sosfilt(butter(2,[300,1200],'bandpass',fs=SR,output='sos'),np.random.randn(n))*0.25*(tt/dur)**2
+    return (x+air)*np.minimum(1,tt/(dur*0.8))*np.minimum(1,(dur-tt)/0.25)
+add(subsweep(3.6),T(9)+1.9,g=0.22)
 o,_=sf.read('orch.wav'); o=o[:N]
 de=np.ones(len(o)); a0,a1,b0=int((T(14)+1.4)*SR),int((T(14)+2.2)*SR),int((T(15)+2.1)*SR); de[a0:a1]=np.linspace(1,0.55,a1-a0); de[a1:b0]=0.55; de[b0:b0+SR]=np.linspace(0.55,1,min(SR,len(o)-b0))
 out[:len(o)]+=o*0.55*de[:,None]
+# v7: clear the bed before the closing thap beats so each hit lands clean
+d0,d1=int(77.15*SR),int(77.55*SR); duck=np.ones(N); d0=int(76.6*SR); duck[d0:d1]=np.linspace(1,0.45,d1-d0); duck[d1:]=np.linspace(0.45,0.3,N-d1); out*=duck[:,None]
+for b in [77.6,78.2,78.8,79.4,80.0]: add(dhak(),b,g=0.3)
+irl=np.random.randn(int(3.5*SR))*np.exp(-np.arange(int(3.5*SR))/SR*1.6); irl/=np.sqrt(np.sum(irl**2))
+hall=np.convolve(dhak()[:int(0.8*SR)],irl)*0.5
+for b in [77.6,78.8,80.0]: add(hall,b,g=0.3)
+from scipy.signal import butter,sosfiltfilt
+out=sosfiltfilt(butter(2,35,'highpass',fs=SR,output='sos'),out,axis=0)
 out*=0.9/np.abs(out).max(); sf.write('score.wav',out.astype(np.float32),SR); print('ok',TOT)
