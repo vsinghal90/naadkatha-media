@@ -32,6 +32,7 @@ function bg(top,bot){const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,to
 const R1=rng(11); const FIL=[]; for(let i=0;i<260;i++){let a=R1()*6.283,r=60+R1()*330,pts=[];let x=Math.cos(a)*r*1.25,y=Math.sin(a)*r;for(let k=0;k<14;k++){pts.push([x,y]);a+= (R1()-0.5)*0.5;x+=Math.cos(a)*14;y+=Math.sin(a)*14;}FIL.push({pts,c:R1(),w:1+R1()*2.5});}
 function crab(cx,cy,sc,a,t){
   X.save();X.globalCompositeOperation='lighter';for(let k=0;k<5;k++){const ox=Math.sin(t*0.2+k*1.7)*120*(k+1)/3,oy=Math.cos(t*0.17+k)*90;glow(cx+ox-200+k*100,cy+oy-150+k*70,380*sc+100,k%2?'rgba(18,173,198,A)':'rgba(200,70,40,A)',0.10*a);}X.restore();
+  if(window.R3&&!window.NO3D){const c=window.R3.crab(t);X.save();X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,a);glow(cx,cy,420*sc,'rgba(21,171,198,A)',0.3*a);X.drawImage(c,cx-540*sc,cy-540*sc,1080*sc,1080*sc);X.globalAlpha=1;X.restore();return;}
   X.save();X.translate(cx,cy);X.scale(sc,sc);X.globalCompositeOperation='lighter';
   glow(0,0,420,'rgba(21,200,225,A)',0.35*a); glow(0,0,200,'rgba(45,222,225,A)',0.25*a);
   for(const f of FIL){X.strokeStyle=f.c<0.6?`rgba(255,${90+f.c*120|0},60,${0.35*a})`:`rgba(255,172,148,${0.25*a})`;X.lineWidth=f.w;X.beginPath();f.pts.forEach((p,i)=>{const w=1+0.012*Math.sin(t*0.3+i);i?X.lineTo(p[0]*w,p[1]*w):X.moveTo(p[0]*w,p[1]*w);});X.stroke();}
@@ -83,6 +84,7 @@ function hood(x,y,w,h,rot,a){w*=0.78;X.save();X.translate(x,y);X.rotate(rot);con
   X.fillStyle=`rgba(255,210,192,${a})`;X.beginPath();X.arc(-w*0.16,-h*0.36,4.5,0,7);X.arc(w*0.16,-h*0.36,4.5,0,7);X.fill();
   X.strokeStyle=`rgba(255,112,80,${0.8*a})`;X.lineWidth=2.5;X.beginPath();X.moveTo(0,-h*0.5);X.lineTo(0,-h*0.6);X.moveTo(0,-h*0.6);X.lineTo(-6,-h*0.66);X.moveTo(0,-h*0.6);X.lineTo(6,-h*0.66);X.stroke();X.restore();}
 function serpent(cx,cy,sc,a,t,vis,hoodA){
+  if(window.R3&&!window.NO3D){const A=a*vis;if(A<=0.002)return;const c=window.R3.serpent(t,a<1?a:1,hoodA);X.save();X.translate(cx,cy);X.scale(sc,sc);X.globalAlpha=Math.min(1,A);X.drawImage(c,-540,-960);X.globalAlpha=1;X.globalCompositeOperation='lighter';glow(0,180,240,'rgba(255,106,61,A)',0.22*A);X.restore();return;}
   X.save();X.translate(cx,cy);X.scale(sc,sc);X.globalCompositeOperation='lighter';
   const A=a*vis;
   for(let i=0;i<=700;i++){const u=i/700;const [x,y]=spath(u);const w=64*(1-0.35*u);const back=(u<0.72&&Math.sin(u/0.72*3.6*Math.PI)<0)?0.55:1;
@@ -97,6 +99,7 @@ function serpent(cx,cy,sc,a,t,vis,hoodA){
 // ---------- galaxy with outer stars that escape until the unseen halo appears
 const R4=rng(44); const GAL=[]; for(let i=0;i<7000;i++){const arm=i%2;const r=Math.pow(R4(),0.7)*430;const th=arm*Math.PI+Math.log(1+r/40)*2.2+(R4()-0.5)*0.7;GAL.push({r,th,c:R4()});}
 function galaxy(cx,cy,sc,a,t,escape,halo){
+  if(window.R3&&!window.NO3D){if(a<=0.002)return;const c=window.R3.galaxy(t,escape,halo);X.save();X.globalCompositeOperation='lighter';X.globalAlpha=Math.min(1,a);glow(cx,cy,170*sc,'rgba(255,186,160,A)',0.6*a);X.drawImage(c,cx-540*sc,cy-960*sc,1080*sc,1920*sc);glow(cx,cy,80*sc,'rgba(230,250,255,A)',0.8*a);X.globalAlpha=1;X.restore();return;}
   X.save();X.translate(cx,cy);X.globalCompositeOperation='lighter';
   if(halo>0){for(let k=0;k<3;k++){const g=X.createRadialGradient(0,0,100*sc,0,0,(560+k*60)*sc);g.addColorStop(0,`rgba(18,158,180,0)`);g.addColorStop(0.6,`rgba(24,163,198,${0.12*halo*a})`);g.addColorStop(1,'rgba(18,138,180,0)');X.fillStyle=g;X.beginPath();X.arc(0,0,(560+k*60)*sc,0,7);X.fill();}
     // the halo as a faint coiled serpent: callback to Sheshnaag
