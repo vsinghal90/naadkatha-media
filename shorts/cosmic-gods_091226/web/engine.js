@@ -74,11 +74,13 @@ function spath(u){ if(u<0.72){const v=u/0.72;const th=v*3.6*Math.PI;const r=340-
   const v=(u-0.72)/0.28;const p0=spath(0.7199);return [lerp(p0[0],0,eo(v))+Math.sin(v*3)*60*(1-v),lerp(p0[1],-300,v)];}
 const R3=rng(33); const SPK=[]; for(let i=0;i<2600;i++)SPK.push({u:R3(),o:(R3()-0.5),c:R3()});
 function hoodPos(k){const n=7,ang=-Math.PI/2+(k-(n-1)/2)*0.3;const r=k===3?0:1;return [Math.cos(ang)*230*r+(k-3)*0*(1-r),-330+Math.sin(ang)*230*r+230*r*1+(k===3?-60:0)];}
-function hood(x,y,w,h,rot,a){X.save();X.translate(x,y);X.rotate(rot);const g=X.createRadialGradient(0,-h*0.2,5,0,0,h);g.addColorStop(0,`rgba(150,160,255,${0.55*a})`);g.addColorStop(1,`rgba(40,40,140,${0.15*a})`);X.fillStyle=g;
+function hood(x,y,w,h,rot,a){w*=0.78;X.save();X.translate(x,y);X.rotate(rot);const g=X.createRadialGradient(0,-h*0.2,5,0,0,h);g.addColorStop(0,`rgba(90,100,210,${0.5*a})`);g.addColorStop(1,`rgba(20,20,90,${0.25*a})`);X.fillStyle=g;
   X.beginPath();X.moveTo(0,h*0.5);X.bezierCurveTo(-w*0.75,h*0.2,-w*0.6,-h*0.55,0,-h*0.5);X.bezierCurveTo(w*0.6,-h*0.55,w*0.75,h*0.2,0,h*0.5);X.fill();
   X.strokeStyle=`rgba(255,215,130,${0.75*a})`;X.lineWidth=3;X.stroke();
   X.strokeStyle=`rgba(255,215,130,${0.35*a})`;X.lineWidth=2;X.beginPath();X.moveTo(0,h*0.35);X.quadraticCurveTo(-w*0.25,0,0,-h*0.3);X.quadraticCurveTo(w*0.25,0,0,h*0.35);X.stroke();
-  X.fillStyle=`rgba(255,240,190,${a})`;X.beginPath();X.arc(-w*0.14,-h*0.3,4,0,7);X.arc(w*0.14,-h*0.3,4,0,7);X.fill();X.restore();}
+  for(let r=-4;r<=3;r++)for(let c=-3;c<=3;c++){const px=c*w*0.12+(r%2)*w*0.06,py=r*h*0.1;if(Math.abs(px)<w*0.5*(1-Math.abs(py)/h)){X.fillStyle=`rgba(190,200,255,${0.35*a})`;X.fillRect(px-1.5,py-1.5,3,3);}}
+  X.fillStyle=`rgba(255,240,190,${a})`;X.beginPath();X.arc(-w*0.16,-h*0.36,4.5,0,7);X.arc(w*0.16,-h*0.36,4.5,0,7);X.fill();
+  X.strokeStyle=`rgba(255,120,120,${0.8*a})`;X.lineWidth=2.5;X.beginPath();X.moveTo(0,-h*0.5);X.lineTo(0,-h*0.6);X.moveTo(0,-h*0.6);X.lineTo(-6,-h*0.66);X.moveTo(0,-h*0.6);X.lineTo(6,-h*0.66);X.stroke();X.restore();}
 function serpent(cx,cy,sc,a,t,vis,hoodA){
   X.save();X.translate(cx,cy);X.scale(sc,sc);X.globalCompositeOperation='lighter';
   const A=a*vis;
@@ -99,7 +101,7 @@ function galaxy(cx,cy,sc,a,t,escape,halo){
     // the halo as a faint coiled serpent: callback to Sheshnaag
     X.strokeStyle=`rgba(140,130,255,${0.22*halo*a})`;X.lineWidth=18*sc;X.beginPath();for(let i=0;i<=200;i++){const th=i/200*4*Math.PI+t*0.1;const r=(470+30*Math.sin(th*3))*sc;const x=Math.cos(th)*r,y=Math.sin(th)*r*0.62;i?X.lineTo(x,y):X.moveTo(x,y);}X.stroke();}
   glow(0,0,170*sc,'rgba(255,230,180,A)',0.7*a);
-  for(const p of GAL){const w=0.35*(1-0.3*p.r/430);const th=p.th+t*w;const out=1+escape*Math.pow(p.r/430,2)*1.4;const r=p.r*out*sc;const x=Math.cos(th)*r,y=Math.sin(th)*r*0.62;
+  for(const p of GAL){const w=0.35*(1-0.3*p.r/430);const th=p.th+t*w;const out=1+escape*Math.pow(p.r/430,1.6)*3.2;const r=p.r*out*sc;const x=Math.cos(th)*r,y=Math.sin(th)*r*0.62;
     X.fillStyle=p.c<0.25?`rgba(255,200,160,${0.7*a})`:`rgba(170,200,255,${0.6*a})`;const sz=p.r<80?2.4:1.8;X.fillRect(x,y,sz,sz);}
   X.restore();
 }
@@ -155,17 +157,17 @@ window.__frame=function(t){
     // 0-3: pulsar inside a faint star-dot damru (the hook's objects)
     if(t<T(4)){
       const zoomOut=ss(T(2),T(2)+4,t);
-      crab(W/2,900,lerp(0.35,1.15,zoomOut),ss(T(2)-0.5,T(2)+1.5,t),t);
-      pulsar(W/2,900,lerp(1.4,1.0,zoomOut),1,t,bt);
-      damru(W/2,900,300,0.55*(1-ss(T(2),T(2)+1,t))*(0.6+0.4*bt),'rgba(255,200,90,A)',ss(0,0.9,t),4);
-      label('क्रैब नेब्युला',W/2,1560,ss(T(2)+1,T(2)+1.6,t)*(1-ss(T(4)-0.6,T(4),t)),46,'rgba(200,220,255,A)');
-      if(t>T(3)){const fl=beatAt(t,DHAK,0.25);X.fillStyle=`rgba(220,240,255,${0.55*fl})`;X.fillRect(-20,-20,W+40,H+40);}
+      {const cut=t>=T(3)-0.15?1:0;X.save();X.translate(W/2,900);X.rotate(cut*0.9);X.scale(1+cut*0.25,1+cut*0.25);X.translate(-W/2,-900);crab(W/2,900,lerp(0.35,1.15,zoomOut)*(1+0.3*ss(T(3)-1,T(4),t)),ss(T(2)-0.5,T(2)+1.5,t),t);X.restore();}
+      pulsar(W/2,900,lerp(2.0,1.0,zoomOut)*(1+0.2*ss(T(3),T(4),t)),1,t,bt);
+      damru(W/2,900,330,0.95*(1-ss(T(2),T(2)+1,t))*(0.75+0.25*bt),'rgba(255,200,90,A)',ss(0,0.5,t),6);
+      label('क्रैब नेब्युला',W/2,1560,ss(T(2)+1,T(2)+1.6,t)*(1-ss(T(4)-0.6,T(4),t)),56,'rgba(200,220,255,A)');
+      if(t>T(3)){const fl=beatAt(t,DHAK,0.25);X.fillStyle=`rgba(220,240,255,${0.75*fl})`;X.fillRect(-20,-20,W+40,H+40);const ring=beatAt(t,DHAK,0.6);if(ring>0){X.strokeStyle=`rgba(200,230,255,${ring})`;X.lineWidth=10*ring;X.beginPath();X.arc(W/2,900,(1-ring)*900+40,0,7);X.stroke();}}
     }
     // 12.7-23.7: hourglass, then both
     if(t>=T(4)-0.6&&t<T(6)){
       const a=ss(T(4)-0.6,T(4)+0.8,t); const mv=ss(T(5),T(5)+1.5,t);
       hourglass(lerp(W/2,W*0.7,mv),900,lerp(lerp(500,380,ss(T(4),T(4)+5,t)),260,mv),a,t);
-      label('हॉरग्लास नेब्युला',lerp(W/2,W*0.7,mv),1560,a*(1-mv),46,'rgba(255,200,210,A)');
+      label('हॉरग्लास नेब्युला',lerp(W/2,W*0.7,mv),1560,a*(1-mv),56,'rgba(255,200,210,A)');
       // the damru shape traced over the nebula on "बीच से पतला"
       const tr=ss(T(4)+3.4,T(4)+5.6,t);
       damru(lerp(W/2,W*0.7,mv),900,lerp(lerp(500,380,ss(T(4),T(4)+5,t)),260,mv)*0.86,0.9*tr*(1-mv*0.4),'rgba(255,200,90,A)',tr,5);
@@ -203,7 +205,7 @@ window.__frame=function(t){
       const fade=1-ss(T(10)+1.2,T(10)+2.6,t);
       galaxy(W/2,920,1.05,g*fade,t-T(9),esc,halo);
       label('आकाशगंगा',W/2,450,g*(1-ss(T(9)+2.6,T(9)+3,t)),48,'rgba(220,220,255,A)');
-      label('डार्क मैटर',W/2,1560,halo*(1-ss(T(10)-0.2,T(10)+0.3,t)),46,'rgba(170,160,255,A)');
+      label('डार्क मैटर',W/2,1560,halo*(1-ss(T(10)-0.2,T(10)+0.3,t)),56,'rgba(170,160,255,A)');
       // "शेष": only the halo-coil remains
       if(t>T(10)){const r=ss(T(10)+1.2,T(10)+2.6,t);galaxy(W/2,920,1.05,0.001,t-T(9),0,r*(1-ss(T(11)-0.6,T(11),t)));const q=r*(1-ss(T(11)-0.6,T(11),t));if(q>0){X.save();X.globalCompositeOperation='lighter';const rr=rng(91);for(let i=0;i<700;i++){const th=rr()*6.283+(t-T(10))*0.9*(0.5+rr());const rad=200+rr()*420;const yy=920+Math.sin(th)*rad*0.62-((t-T(10))*30*rr())%200;X.fillStyle=`rgba(210,200,255,${q*(0.4+0.6*rr())})`;X.fillRect(W/2+Math.cos(th)*rad,yy,5,5);}X.restore();}}
     }
@@ -214,14 +216,14 @@ window.__frame=function(t){
     const cx=W/2,cy=900;
     starfield(t,0,0,1.1,0.03*(t-T(11)),a);
     const tr=ss(T(11),T(12)+1,t)*(1-ss(T(12)+3.5,T(12)+5,t));
-    if(tr>0)trails(cx+130,cy-60,tr,t-T(11),ss(T(11),T(12)+3,t)*1.6);
+    if(tr>0)trails(cx+0.16*640,640-0.14*640,tr,t-T(11),ss(T(11),T(12)+3,t)*1.6);
     if(t<T(12))label('३',W/2,800,ss(T(11),T(11)+0.3,t)*(1-ss(T(12)-0.3,T(12),t)),240,'rgba(255,215,120,A)');
     if(t>=T(12)){
       const zoomOut=ss(T(14),T(14)+3.5,t);
-      const s=lerp(760,540,zoomOut),y=lerp(700,640,zoomOut);
+      const s=lerp(640,520,zoomOut),y=lerp(640,600,zoomOut);
       const parts={mw:ss(T(13),T(13)+0.8,t),sap:ss(T(13)+1.5,T(13)+2.3,t),dh:ss(T(13)+3.2,T(13)+3.8,t)};
       shishu(cx,y,s,a,t,ss(T(12)+2.0,T(12)+7.0,t),parts);
-      label('ध्रुव तारा',cx+0.16*s,y-0.14*s-60,ss(T(12)+0.6,T(12)+1.4,t)*(1-ss(T(12)+2,T(12)+2.6,t))+parts.dh*(1-zoomOut),44,'rgba(255,240,200,A)');
+      label('ध्रुव तारा',cx+0.16*s,y-0.14*s-70,ss(T(12)+0.6,T(12)+1.4,t)*(1-ss(T(12)+2,T(12)+2.6,t))+parts.dh*(1-zoomOut),44,'rgba(255,240,200,A)');
       label('आकाशगंगा',cx-0.42*s,y+0.5*s,parts.mw*(1-zoomOut),40,'rgba(200,210,255,A)');
       label('सप्तर्षि',cx-0.2*s,y+0.14*s,parts.sap*(1-zoomOut),40,'rgba(255,240,200,A)');
       // the whole sky: damru, coil and Shishumara together, a person looking up

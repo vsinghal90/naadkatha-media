@@ -56,4 +56,17 @@ def noise_sweep(dur,up=True):
         fr=i/n if up else 1-i/n; sos=butter(2,[200+3000*fr,400+5000*fr],'bandpass',fs=SR,output='sos'); y[i:i+seg]=sosfilt(sos,x[i:i+seg])
     return y*env(n,dur*0.6,dur*0.3)
 add(noise_sweep(2.4),T(9)+3.0,g=0.12); add(noise_sweep(2.0),T(11)-2.3,g=0.12)
+
+# rising strings into the third sign, and a full bright chord drop on "भगवान का रूप"
+def strings(freqs,dur,curve):
+    n=int(dur*SR); tt=np.arange(n)/SR; x=np.zeros(n)
+    for f in freqs:
+        for d in (-0.4,0,0.45):
+            ph=2*np.pi*(f+d)*tt+np.random.rand()*6; x+=sum(np.sin(k*ph)/k for k in range(1,8))*(1+0.004*np.sin(tt*5.5))
+    from scipy.signal import butter,sosfilt
+    x=sosfilt(butter(2,2600,'lowpass',fs=SR,output='sos'),x)
+    return x/len(freqs)*curve(tt/dur)
+add(strings([f0,f0*1.5,f0*2,f0*2.4],T(11)-T(9)-0.3,lambda u:u**2*np.minimum(1,(1-u)*30)),T(9)+0.3,g=0.06)
+add(strings([f0,f0*1.26,f0*1.5,f0*2,f0*3],TOT-T(14)+0.3,lambda u:np.minimum(1,u*25)*np.maximum(0,1-u*0.85)),T(14)-0.1,g=0.07)
+add(boom(),T(14)-0.15,g=0.25)
 out*=0.9/np.abs(out).max(); sf.write('score.wav',out.astype(np.float32),SR); print('ok',TOT)
