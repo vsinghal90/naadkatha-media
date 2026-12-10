@@ -13,17 +13,17 @@ const eo=t=>1-Math.pow(1-cl(t),3);
 function glow(x,y,r,col,a){const g=X.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));X.fillStyle=g;X.beginPath();X.arc(x,y,r,0,7);X.fill();}
 // ---------- star field
 const R0=rng(7); const STARS=[]; for(let i=0;i<1600;i++){STARS.push({x:R0()*1.6-0.3,y:R0()*1.6-0.3,z:0.2+R0()*0.8,s:R0(),c:R0()});}
+// v10: true 3D star volume with a slow camera dolly, so near stars slide past far ones (depth parallax)
+const RZ=rng(17); const S3=[]; for(let i=0;i<1300;i++){S3.push({x:(RZ()-0.5)*2.4,y:(RZ()-0.5)*4.2,z:RZ()*4,s:RZ(),c:RZ()});}
 function starfield(t,cx,cy,zoom,rot,alpha){
-  X.save(); X.globalCompositeOperation='lighter';
-  for(const s of STARS){
-    let x=(s.x-0.5)*W*1.4, y=(s.y-0.5)*H*1.2;
-    const cr=Math.cos(rot*s.z),sr=Math.sin(rot*s.z); const xx=x*cr-y*sr, yy=x*sr+y*cr;
-    const px=W/2+(xx-cx*s.z)*zoom*(0.6+0.4*s.z), py=H/2+(yy-cy*s.z)*zoom*(0.6+0.4*s.z);
-    if(px<-10||px>W+10||py<-10||py>H+10)continue;
-    const tw=0.6+0.4*Math.sin(t*(1+s.s*3)+s.s*40);
-    const a=alpha*tw*(0.25+0.75*s.z*s.z);
-    X.fillStyle=s.c<0.15?`rgba(255,152,118,${a})`:s.c<0.3?`rgba(48,222,225,${a})`:`rgba(255,255,255,${a})`;
-    const r=(0.6+1.6*s.z*s.z)*Math.sqrt(zoom); X.fillRect(px-r/2,py-r/2,r,r);
+  X.save(); X.globalCompositeOperation='lighter'; const cz=t*0.045, f=520*zoom;
+  for(const s of S3){
+    let z=((s.z-cz)%4+4)%4+0.25; const cr=Math.cos(rot),sr=Math.sin(rot); const x=s.x*cr-s.y*sr, y=s.x*sr+s.y*cr;
+    const px=W/2+x*f/z, py=H/2+y*f/z; if(px<-10||px>W+10||py<-10||py>H+10)continue;
+    const near=Math.min(1,1.2/z); const tw=0.6+0.4*Math.sin(t*(1+s.s*3)+s.s*40);
+    const fade=Math.min(1,(4.25-z)*2); const a=alpha*tw*fade*(0.08+0.92*near*near);
+    X.fillStyle=s.c<0.12?`rgba(255,180,150,${a})`:s.c<0.4?`rgba(170,235,240,${a})`:`rgba(240,252,255,${a})`;
+    const r=0.7+3.2*near*near; if(near>0.8){X.beginPath();X.arc(px,py,r*0.7,0,7);X.fill();}else X.fillRect(px-r/2,py-r/2,r,r);
   }
   X.restore();
 }
