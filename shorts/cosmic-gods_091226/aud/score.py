@@ -14,7 +14,7 @@ def pluck(f,d=3.0):
 seq=[f0*1.5/2,f0,f0,f0/2]
 k=0; s=0.0
 while s<TOT:
-    add(pluck(seq[k%4]),s,pan=[-.3,.2,.3,-.1][k%4],g=0.045); s+=0.55; k+=1
+    add(pluck(seq[k%4]),s,pan=[-.3,.2,.3,-.1][k%4],g=0.03); s+=0.55; k+=1
 # pads per act
 def pad(freqs,dur,bright=1.0):
     n=int(dur*SR); tt=np.arange(n)/SR; x=np.zeros(n)
@@ -23,9 +23,9 @@ def pad(freqs,dur,bright=1.0):
         x+=0.25*bright*np.sin(2*np.pi*2*f*tt)
     return x/len(freqs)*env(n,2.5,2.5)
 np.random.seed(3)
-add(pad([f0,f0*1.2,f0*1.5],T(7)+0.5),0,g=0.05)                       # act 1: D minor colour
-add(pad([f0/2,f0*0.75,f0],T(11)-T(7)+1.0,0.5),T(7)-0.5,g=0.06)       # act 2: deep
-add(pad([f0,f0*1.26,f0*1.5,f0*2],TOT-T(11)+0.5,1.4),T(11)-0.3,g=0.055) # act 3: bright major
+#add(pad([f0,f0*1.2,f0*1.5],T(7)+0.5),0,g=0.05)                       # act 1: D minor colour
+#add(pad([f0/2,f0*0.75,f0],T(11)-T(7)+1.0,0.5),T(7)-0.5,g=0.06)       # act 2: deep
+#add(pad([f0,f0*1.26,f0*1.5,f0*2],TOT-T(11)+0.5,1.4),T(11)-0.3,g=0.055) # act 3: bright major
 # pulsar buzz: click train at the real Crab period (33.7 ms), band-limited
 def buzz(dur):
     n=int(dur*SR); x=np.zeros(n); P=int(0.0337*SR)
@@ -66,7 +66,10 @@ def strings(freqs,dur,curve):
     from scipy.signal import butter,sosfilt
     x=sosfilt(butter(2,2600,'lowpass',fs=SR,output='sos'),x)
     return x/len(freqs)*curve(tt/dur)
-add(strings([f0,f0*1.5,f0*2,f0*2.4],T(11)-T(9)-0.3,lambda u:u**2*np.minimum(1,(1-u)*30)),T(9)+0.3,g=0.06)
-add(strings([f0,f0*1.26,f0*1.5,f0*2,f0*3],TOT-T(14)+0.3,lambda u:np.minimum(1,u*25)*np.maximum(0,1-u*0.85)),T(14)-0.1,g=0.07)
+#add(strings([f0,f0*1.5,f0*2,f0*2.4],T(11)-T(9)-0.3,lambda u:u**2*np.minimum(1,(1-u)*30)),T(9)+0.3,g=0.06)
+#add(strings([f0,f0*1.26,f0*1.5,f0*2,f0*3],TOT-T(14)+0.3,lambda u:np.minimum(1,u*25)*np.maximum(0,1-u*0.85)),T(14)-0.1,g=0.07)
 add(boom(),T(14)-0.15,g=0.25)
+o,_=sf.read('orch.wav'); o=o[:N]
+de=np.ones(len(o)); a0,a1,b0=int((T(14)+1.4)*SR),int((T(14)+2.2)*SR),int((T(15)+2.1)*SR); de[a0:a1]=np.linspace(1,0.55,a1-a0); de[a1:b0]=0.55; de[b0:b0+SR]=np.linspace(0.55,1,min(SR,len(o)-b0))
+out[:len(o)]+=o*0.55*de[:,None]
 out*=0.9/np.abs(out).max(); sf.write('score.wav',out.astype(np.float32),SR); print('ok',TOT)

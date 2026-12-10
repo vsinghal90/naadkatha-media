@@ -31,6 +31,7 @@ function bg(top,bot){const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,to
 // ---------- crab nebula (filaments + synchrotron glow) around pulsar
 const R1=rng(11); const FIL=[]; for(let i=0;i<260;i++){let a=R1()*6.283,r=60+R1()*330,pts=[];let x=Math.cos(a)*r*1.25,y=Math.sin(a)*r;for(let k=0;k<14;k++){pts.push([x,y]);a+= (R1()-0.5)*0.5;x+=Math.cos(a)*14;y+=Math.sin(a)*14;}FIL.push({pts,c:R1(),w:1+R1()*2.5});}
 function crab(cx,cy,sc,a,t){
+  X.save();X.globalCompositeOperation='lighter';for(let k=0;k<5;k++){const ox=Math.sin(t*0.2+k*1.7)*120*(k+1)/3,oy=Math.cos(t*0.17+k)*90;glow(cx+ox-200+k*100,cy+oy-150+k*70,380*sc+100,k%2?'rgba(60,90,220,A)':'rgba(170,60,90,A)',0.10*a);}X.restore();
   X.save();X.translate(cx,cy);X.scale(sc,sc);X.globalCompositeOperation='lighter';
   glow(0,0,420,'rgba(70,110,255,A)',0.35*a); glow(0,0,200,'rgba(150,180,255,A)',0.25*a);
   for(const f of FIL){X.strokeStyle=f.c<0.6?`rgba(255,${90+f.c*120|0},60,${0.35*a})`:`rgba(255,220,170,${0.25*a})`;X.lineWidth=f.w;X.beginPath();f.pts.forEach((p,i)=>{const w=1+0.012*Math.sin(t*0.3+i);i?X.lineTo(p[0]*w,p[1]*w):X.moveTo(p[0]*w,p[1]*w);});X.stroke();}
@@ -94,7 +95,7 @@ function serpent(cx,cy,sc,a,t,vis,hoodA){
   X.restore();
 }
 // ---------- galaxy with outer stars that escape until the unseen halo appears
-const R4=rng(44); const GAL=[]; for(let i=0;i<4200;i++){const arm=i%2;const r=Math.pow(R4(),0.7)*430;const th=arm*Math.PI+Math.log(1+r/40)*2.2+(R4()-0.5)*0.7;GAL.push({r,th,c:R4()});}
+const R4=rng(44); const GAL=[]; for(let i=0;i<7000;i++){const arm=i%2;const r=Math.pow(R4(),0.7)*430;const th=arm*Math.PI+Math.log(1+r/40)*2.2+(R4()-0.5)*0.7;GAL.push({r,th,c:R4()});}
 function galaxy(cx,cy,sc,a,t,escape,halo){
   X.save();X.translate(cx,cy);X.globalCompositeOperation='lighter';
   if(halo>0){for(let k=0;k<3;k++){const g=X.createRadialGradient(0,0,100*sc,0,0,(560+k*60)*sc);g.addColorStop(0,`rgba(60,80,200,0)`);g.addColorStop(0.6,`rgba(80,70,220,${0.12*halo*a})`);g.addColorStop(1,'rgba(60,40,200,0)');X.fillStyle=g;X.beginPath();X.arc(0,0,(560+k*60)*sc,0,7);X.fill();}
@@ -102,7 +103,8 @@ function galaxy(cx,cy,sc,a,t,escape,halo){
     X.strokeStyle=`rgba(140,130,255,${0.22*halo*a})`;X.lineWidth=18*sc;X.beginPath();for(let i=0;i<=200;i++){const th=i/200*4*Math.PI+t*0.1;const r=(470+30*Math.sin(th*3))*sc;const x=Math.cos(th)*r,y=Math.sin(th)*r*0.62;i?X.lineTo(x,y):X.moveTo(x,y);}X.stroke();}
   glow(0,0,170*sc,'rgba(255,230,180,A)',0.7*a);
   for(const p of GAL){const w=0.35*(1-0.3*p.r/430);const th=p.th+t*w;const out=1+escape*Math.pow(p.r/430,1.6)*3.2;const r=p.r*out*sc;const x=Math.cos(th)*r,y=Math.sin(th)*r*0.62;
-    X.fillStyle=p.c<0.25?`rgba(255,200,160,${0.7*a})`:`rgba(170,200,255,${0.6*a})`;const sz=p.r<80?2.4:1.8;X.fillRect(x,y,sz,sz);}
+    X.fillStyle=p.c<0.25?`rgba(255,200,160,${0.7*a})`:p.c>0.97?`rgba(255,120,170,${0.9*a})`:`rgba(170,200,255,${0.6*a})`;const sz=p.c>0.97?4:p.r<80?2.4:1.8;X.fillRect(x,y,sz,sz);}
+  glow(0,0,90*sc,'rgba(255,245,220,A)',0.8*a);
   X.restore();
 }
 // ---------- Shishumara: dolphin-like coiled star figure around the pole star
@@ -142,6 +144,8 @@ function caption(t){
 }
 function label(txt,x,y,a,size=44,col='rgba(255,255,255,A)'){if(a<=0)return;X.save();X.font=`bold ${size}px Hind`;X.textAlign='center';X.lineWidth=5;X.strokeStyle=`rgba(0,0,0,${0.8*a})`;X.strokeText(txt,x,y);X.fillStyle=col.replace('A',a);X.fillText(txt,x,y);X.restore();}
 function beatAt(t,list,dec=0.35){let b=0;for(const d of list){const u=t-d;if(u>=0&&u<dec)b=Math.max(b,1-u/dec);}return b;}
+const R9=rng(99);const DUST=[];for(let i=0;i<70;i++)DUST.push({x:R9()*1.4-0.2,y:R9()*1.4-0.2,r:6+R9()*22,s:0.3+R9(),c:R9()});
+function neardust(t,a){X.save();X.globalCompositeOperation='lighter';for(const d of DUST){const x=((d.x*W+t*40*d.s+Math.sin(t*0.45)*60*d.s)%(W*1.4)+W*1.4)%(W*1.4)-W*0.2,y=d.y*H+Math.cos(t*0.33)*50*d.s;glow(x,y,d.r*2.2,d.c<0.5?'rgba(150,170,255,A)':'rgba(255,210,150,A)',0.10*a);}X.restore();}
 // ---------- main
 window.__frame=function(t){
   X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.filter='none';
@@ -233,6 +237,7 @@ window.__frame=function(t){
       if(t>T(15)-0.2){const b=beatAt(t,loopBeats,0.3);X.fillStyle=`rgba(255,230,180,${0.18*b})`;X.fillRect(-20,-20,W+40,H+40);}
     }
   }
+  neardust(t,1);
   X.setTransform(1,0,0,1,0,0);caption(t);
   // fade to the loop
   const tot=TL.total; const f=ss(tot-1.0,tot,t); if(f>0){X.setTransform(1,0,0,1,0,0);X.fillStyle=`rgba(3,4,12,${f})`;X.fillRect(0,0,W,H);}
