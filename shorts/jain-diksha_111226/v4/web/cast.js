@@ -161,8 +161,8 @@ function nameplate(x,y,sc,t,o={}){const fame=o.fame||0,dust=o.dust||0,blank=o.bl
  if(fame)s+=glow(0,0,260,'glowK',fame*.8)+rays(0,0,t,{n:9,spread:340,a:270,len:900,op:fame*.35,k:1});
  s+=`<rect x="-120" y="-60" width="240" height="120" rx="14" fill="#f3e6cf" ${S(7)}/><rect x="-104" y="-44" width="208" height="88" rx="8" fill="none" stroke="${KUM}" stroke-width="5"/>`;
  // the "name": abstract script strokes so no real name is shown
- const op=1-blank;if(op>0){for(let i=0;i<4;i++){const xx=-80+i*42,k=cl(dust*1.6-i*.12);const gl=[`M${xx} -6 q14 -6 20 6 q-4 22 -18 14`,`M${xx+4} -18 v34 M${xx+4} 2 q14 -4 16 12`,`M${xx} 0 q10 18 24 0 q-6 -10 -14 -4`,`M${xx+10} -18 v34 M${xx} 0 h22`][i];
-   s+=`<g opacity="${f1(op*(1-k))}" transform="translate(${f1(k*60*(i%2?1:-1))},${f1(-k*120)})"><path d="M${xx-6} -20 h44" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="${gl}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
+ const op=1-blank;if(op>0){const W=[['जैन',-58],['निवास',38]];for(let i=0;i<2;i++){const xx=W[i][1]-18,k=cl(dust*1.6-i*.12);
+   s+=`<g opacity="${f1(op*(1-k))}" transform="translate(${f1(k*60*(i%2?1:-1))},${f1(-k*120)})"><text x="${W[i][1]}" y="18" text-anchor="middle" font-family="Hind" font-weight="700" font-size="46" fill="${INK}">${W[i][0]}</text></g>`;
    if(k>0&&k<1)for(let j=0;j<6;j++)s+=`<circle cx="${f1(xx+R(i*9+j)*40+k*80*(R(j)-.3))}" cy="${f1(-k*200*R(j*3+i)-10)}" r="${f1(3+R(j)*4)}" fill="${KUM}" opacity="${f1(1-k)}"/>`}}
  return s+'</g>'}
 function palace(t,o={}){// night palace with arches, kumkum lamps
