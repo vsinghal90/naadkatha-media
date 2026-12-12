@@ -19,10 +19,12 @@ function rays(x,y,t,o={}){const n=o.n||7,len=o.len||1700,sp=o.spread||60,op=o.op
   const ex=x+Math.cos(a)*len,ey=y+Math.sin(a)*len,nx=-Math.sin(a)*w,ny=Math.cos(a)*w;
   s+=`<path d="M${f1(x)} ${f1(y)} L${f1(ex+nx*4)} ${f1(ey+ny*4)} L${f1(ex-nx*4)} ${f1(ey-ny*4)}Z" fill="url(#${g})" opacity="${fl.toFixed(2)}" transform="rotate(0)"/>`}
  return s+'</g>'}
-function grade(m){const G={night:['#04303a',.35],dawn:['#ff8a5a',.22],warm:['#ff6a3d',.16],cool:['#2EC8D0',.18],storm:['#021a20',.45],ice:['#E6FAFF',.12]}[m];if(!G)return '';
+function grade(m){const G={night:['#04303a',.18],dawn:['#ff8a5a',.22],warm:['#ff6a3d',.16],cool:['#2EC8D0',.18],storm:['#021a20',.45],ice:['#E6FAFF',.12]}[m];if(!G)return '';
  return `<rect width="1080" height="1920" fill="${G[0]}" opacity="${G[1]}" style="mix-blend-mode:soft-light"/>`}
 function bokeh(t,n,seed,col,op){let s='';for(let i=0;i<n;i++){const x=(R(i*5+seed)*1200-60+Math.sin(t*.3+i)*40),y=(R(i*9+seed)*2000-40-t*12*(.5+R(i)))%2000;const yy=y<-40?y+2000:y,r=20+R(i*2+seed)*50;
  s+=`<circle cx="${f1(x)}" cy="${f1(yy)}" r="${f1(r)}" fill="${col||ICE}" opacity="${(op||.12)*(.5+.5*Math.sin(t+i))}" filter="url(#blur8)"/>`}return s}
+function fgLeaves(t,col){let s='';const P=[[-60,180,260],[1140,260,300],[-80,1820,320],[1160,1760,280]];P.forEach(([x,y,r],i)=>{const sw=Math.sin(t*.9+i)*12;s+=`<g filter="url(#blur8)" opacity=".9"><ellipse cx="${x+sw}" cy="${y}" rx="${r}" ry="${r*.7}" fill="${col||'#0d3a2a'}"/>`+[0,1,2,3,4].map(j=>`<circle cx="${f1(x+sw+(R(i*9+j)-.5)*r*1.4)}" cy="${f1(y+(R(j*5+i)-.5)*r)}" r="${f1(12+R(j)*10)}" fill="${KUM}"/>`).join('')+'</g>'});return lay(1.6,s)}
+function fgLamps(t){let s='';[[80,1700],[1000,1650],[180,300],[930,240]].forEach(([x,y],i)=>{s+=glow(x,y,150,'glowK',.35+.15*Math.sin(t*2+i))});return lay(1.5,`<g filter="url(#blur20)">${s}</g>`)}
 // ---------- skies ----------
 function sky(t,o={}){const top=o.top||'#031a20',bot=o.bot||NT2,id='sk'+(o.id||Math.floor(R(top.length+bot.charCodeAt(2))*1e6));
  let s=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="${o.mid??.6}" stop-color="${o.midc||bot}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect x="-300" y="-300" width="1680" height="2520" fill="url(#${id})"/>`;
@@ -54,6 +56,7 @@ function palm(x,y,r,col,kind,ang){ang=ang||0;if(kind=='fist')return `<circle cx=
 function person(x,y,sc,t,P={}){const br=Math.sin(t*1.7)*2.5,sk=P.skin||SKIN,sk2=P.skin2||SKIN2,cl1=P.c1||KUM,cl2=P.c2||KUM2,white=P.cloth=='white';
  let s=`<g transform="translate(${f1(x)},${f1(y)}) scale(${sc*(P.flip?-1:1)},${sc})">`;
  if(P.aura)s+=glow(0,-330,260,'halo',P.aura)+glow(0,-200,380,'glowT',.45*P.aura);
+ if(!P.noSep)s+=glow(0,-260,360,P.warm?'glowK':'glowI',P.sepOp??.22);
  // legs / lower cloth
  if(P.seated){const lc=white?ICE:cl1;s+=`<path d="M-250 60 Q-270 -10 -150 -40 L0 -20 L150 -40 Q270 -10 250 60 Q200 100 0 96 Q-200 100 -250 60Z" fill="${lc}" ${S(7)}/><path d="M-235 55 Q-120 10 40 40 M235 55 Q120 10 -40 40" fill="none" stroke="${INK}" stroke-width="5" opacity=".55"/><ellipse cx="-60" cy="30" rx="46" ry="18" fill="${sk}" transform="rotate(-12 -60 30)" ${S(4)}/><ellipse cx="60" cy="30" rx="46" ry="18" fill="${sk}" transform="rotate(12 60 30)" ${S(4)}/><ellipse cx="-60" cy="30" rx="26" ry="8" fill="#e8a888" transform="rotate(-12 -60 30)"/><ellipse cx="60" cy="30" rx="26" ry="8" fill="#e8a888" transform="rotate(12 60 30)"/>`}
  else{const st=P.walk?Math.sin(t*5.2):0;s+=`<path d="M-95 -20 L-120 ${300} Q0 ${318} 120 300 L95 -20Z" fill="${white?ICE:cl1}" ${S(7)}/><path d="M-30 0 L-10 300 M40 0 L30 300" stroke="${white?'#bcd9dd':cl2}" stroke-width="10" opacity=".7"/>`;
@@ -89,7 +92,7 @@ function person(x,y,sc,t,P={}){const br=Math.sin(t*1.7)*2.5,sk=P.skin||SKIN,sk2=
  }else{
   head+=`<ellipse cx="-64" cy="${hy+6}" rx="12" ry="20" fill="${sk2}" ${S(3)}/><ellipse cx="64" cy="${hy+6}" rx="12" ry="20" fill="${sk2}" ${S(3)}/>`;
   if(orn>=3)head+=`<circle cx="-66" cy="${hy+34}" r="11" fill="${KUM}" ${S(3)}/><circle cx="66" cy="${hy+34}" r="11" fill="${KUM}" ${S(3)}/>`;
-  head+=`<ellipse cx="0" cy="${hy}" rx="64" ry="76" fill="${sk}" ${S(7)}/><ellipse cx="22" cy="${hy-26}" rx="22" ry="30" fill="${SKINL}" opacity=".45"/>`;
+  head+=`<ellipse cx="0" cy="${hy}" rx="64" ry="76" fill="${sk}" ${S(7)}/><ellipse cx="22" cy="${hy-26}" rx="22" ry="30" fill="${SKINL}" opacity=".45"/><path d="M40 ${hy-60} Q70 ${hy} 40 ${hy+60}" stroke="#ffe6cc" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>`;
   // hair: full = dark crown of hair + top knot; fades with P.hair
   const hr=P.hair??1;
   if(hr>0)head+=`<g opacity="${f1(Math.min(1,hr*1.3))}"><path d="M-66 ${hy-6} Q-72 ${hy-86} 0 ${hy-88} Q72 ${hy-86} 66 ${hy-6} Q50 ${hy-52} 0 ${hy-54} Q-50 ${hy-52} -66 ${hy-6}Z" fill="#1a1414" ${S(5)}/>${hr>.5?`<ellipse cx="0" cy="${hy-96}" rx="${f1(34*hr)}" ry="${f1(26*hr)}" fill="#1a1414" ${S(5)}/>`:''}</g>`;
