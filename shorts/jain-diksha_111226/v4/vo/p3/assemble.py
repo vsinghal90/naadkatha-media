@@ -8,8 +8,8 @@ t=0.6;lines=[];segs=[]
 for l in old['lines']:
     n=l['n'];x,_=sf.read(f'gate3/vo/l{n:02d}.wav');d=len(x)/SR
     lines.append(dict(n=n,start=round(t,3),end=round(t+d,3),text=p3.get(n,l['text']),who=l['who']));segs.append((t,x))
-    t+=d+(0.45 if n in (5,12,13,20) else 0.30)
-tot=t+2.0-0.30;v=np.zeros(int(tot*SR))
+    t+=d+(0.60 if n in (5,12,13,20) else 0.40)
+tot=t+2.0-0.40;v=np.zeros(int(tot*SR))
 for s,x in segs:i=int(s*SR);v[i:i+len(x)]+=x
 sf.write('voice_full_v3.wav',v,SR)
 env=[float(np.sqrt(np.mean(v[int(k/30*SR):int((k+1)/30*SR)]**2))) for k in range(int(tot*30))];mx=max(env)
@@ -18,7 +18,7 @@ def pauses(f):
     o=subprocess.run(['ffmpeg','-i',f,'-af','silencedetect=n=-35dB:d=0.2','-f','null','-'],capture_output=True,text=True).stderr
     return [float(x) for x in re.findall(r'silence_(?:start|end): ([0-9.]+)',o)]
 K=[(0,0)];O={l['n']:l for l in old['lines']};N={l['n']:l for l in lines}
-manual={1:[(2.64,None),(2.92,None)],16:[(3.52,3.76),(3.82,4.07)],18:[(1.31,1.39),(1.58,1.72),(2.03,2.13),(2.32,2.47),(3.71,3.86),(4.19,4.18),(6.72,6.81),(7.0,7.25)]}
+manual={1:[(2.64,None),(2.92,None)]}
 for n in O:
     lo,ln=O[n],N[n];K.append((lo['start'],ln['start']))
     po=pauses(f'gate/vo/l{n:02d}.wav');pn=pauses(f'gate3/vo/l{n:02d}.wav')

@@ -91,7 +91,7 @@ def braam(d=4.0):
 add(braam(),T(20)+5.82,g=0.20); add(boom(),T(20)+5.82,g=0.22)
 # Duck the music a bit under character lines (near-silent under vow), tail fade
 dk=np.ones(N)
-for n_,lv in ((13,0.45),(6,0.7),(21,0.8)):
+for n_,lv in ((13,0.45),(6,0.7),(21,0.8),(14,0.75)):
     a,b2=int((T(n_)-0.3)*SR),int((TE(n_)+0.2)*SR); dk[a:b2]=lv
 dk=np.convolve(dk,np.ones(4800)/4800,mode='same'); out*=dk[:,None]
 fo=int(1.5*SR); out[-fo:]*=np.linspace(1,0,fo)[:,None]
