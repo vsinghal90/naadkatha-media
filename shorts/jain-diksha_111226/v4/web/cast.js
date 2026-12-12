@@ -8,7 +8,7 @@ const R=(s)=>{let x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)};
 const f1=v=>(+v).toFixed(1);
 const D2R=Math.PI/180;
 // ---------- voice envelope (30 fps) only while this speaker talks ----------
-function talk(t,who){const L=window.TL;for(const l of L.lines)if(l.who==who&&t>=l.start&&t<=l.end){const k=Math.floor(t*30);return Math.min(1,(L.env[k]||0)*1.3)}return 0}
+function talk(t,who){const L=window.TL2;t=window.__T??t;for(const l of L.lines)if(l.who==who&&t>=l.start&&t<=l.end){const k=Math.floor(t*30);return Math.min(1,(L.env[k]||0)*1.3)}return 0}
 // ---------- parallax camera: shot sets window.__px/__py, layer depth 0 (far) .. 1.5 (near) ----------
 window.__px=0;window.__py=0;
 const lay=(z,s)=>`<g transform="translate(${f1(window.__px*z)},${f1(window.__py*z)})">${s}</g>`;

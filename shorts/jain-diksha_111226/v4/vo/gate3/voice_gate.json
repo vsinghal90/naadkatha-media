@@ -1,0 +1,191 @@
+[
+ {
+  "k": "l01",
+  "who": "N",
+  "tone": "ranges 13.0, 14.3, 15.9",
+  "longest_pause": 0.31,
+  "tail_rms": 0.053,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l02",
+  "who": "N",
+  "tone": "ranges 10.0, 13.9, 12.1",
+  "longest_pause": 0,
+  "tail_rms": 0.016,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l03",
+  "who": "N",
+  "tone": "ranges 13.6, 9.1, 8.1",
+  "longest_pause": 0.32,
+  "tail_rms": 0.036,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l04",
+  "who": "N",
+  "tone": "ranges 8.0, 4.6, 6.2, 10.2, 10.9",
+  "longest_pause": 0.32,
+  "tail_rms": 0.026,
+  "listener": "not run",
+  "pass": false
+ },
+ {
+  "k": "l05",
+  "who": "N",
+  "tone": "ranges 6.4, 10.9",
+  "longest_pause": 0,
+  "tail_rms": 0.121,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l06",
+  "who": "gods",
+  "tone": "ranges 10.2",
+  "longest_pause": 0.41,
+  "tail_rms": 0.0,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l07",
+  "who": "N",
+  "tone": "ranges 5.8, 10.8",
+  "longest_pause": 0,
+  "tail_rms": 0.013,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l08",
+  "who": "N",
+  "tone": "ranges 9.3, 11.7",
+  "longest_pause": 0,
+  "tail_rms": 0.023,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l09",
+  "who": "N",
+  "tone": "ranges 16.5, 8.7, 9.7, 10.0",
+  "longest_pause": 0,
+  "tail_rms": 0.026,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l10",
+  "who": "N",
+  "tone": "ranges 7.7, 7.9",
+  "longest_pause": 0,
+  "tail_rms": 0.012,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l11",
+  "who": "N",
+  "tone": "ranges 8.4, 12.2",
+  "longest_pause": 0,
+  "tail_rms": 0.021,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l12",
+  "who": "N",
+  "tone": "ranges 9.1",
+  "longest_pause": 0,
+  "tail_rms": 0.022,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l13",
+  "who": "vardhamana",
+  "tone": "ranges 11.9, 17.6, 13.8",
+  "longest_pause": 0.51,
+  "tail_rms": 0.014,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l14",
+  "who": "N",
+  "tone": "ranges 8.9, 9.1, 9.5, 5.7, 11.0",
+  "longest_pause": 0,
+  "tail_rms": 0.021,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l15",
+  "who": "N",
+  "tone": "ranges 15.1, 9.1, 14.7",
+  "longest_pause": 0,
+  "tail_rms": 0.022,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l16",
+  "who": "N",
+  "tone": "ranges 5.4, 8.3, 9.0, 10.7",
+  "longest_pause": 0,
+  "tail_rms": 0.03,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l17",
+  "who": "N",
+  "tone": "ranges 12.1, 8.7, 9.3, 14.4",
+  "longest_pause": 0,
+  "tail_rms": 0.06,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l18",
+  "who": "N",
+  "tone": "ranges 14.3, 10.9, 12.6, 8.8, 13.2",
+  "longest_pause": 0.31,
+  "tail_rms": 0.026,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l19",
+  "who": "N",
+  "tone": "ranges 12.7, 14.0, 6.7",
+  "longest_pause": 0.32,
+  "tail_rms": 0.016,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l20",
+  "who": "N",
+  "tone": "ranges 9.4, 10.4, 13.3, 8.8",
+  "longest_pause": 0,
+  "tail_rms": 0.043,
+  "listener": "not run",
+  "pass": true
+ },
+ {
+  "k": "l21",
+  "who": "N",
+  "tone": "ranges 10.3, 8.2",
+  "longest_pause": 0,
+  "tail_rms": 0.02,
+  "listener": "not run",
+  "pass": true
+ }
+]

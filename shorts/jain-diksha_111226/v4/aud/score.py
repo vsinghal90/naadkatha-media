@@ -4,6 +4,7 @@ from scipy.signal import butter,sosfilt
 SR=48000; TL=json.load(open('../vo/timeline.json')); TOT=TL['total']; N=int(TOT*SR)
 L={l['n']:l for l in TL['lines']}; T=lambda n:L[n]['start']; TE=lambda n:L[n]['end']
 out=np.zeros((N,2)); np.random.seed(4)
+WK=json.load(open('../web/warp.json')); W=lambda x: float(np.interp(x,[a for a,b in WK],[b for a,b in WK]))
 def add(x,start,pan=0.0,g=1.0):
     i=int(start*SR)
     if i<0: x=x[-i:]; i=0
@@ -44,7 +45,7 @@ def thud(p=1.0):
     x+=0.35*sosfilt(butter(2,[400*p,1400*p],'bandpass',fs=SR,output='sos'),np.random.randn(n))*np.exp(-tt*35)
     x+=0.9*np.sin(2*np.pi*48*tt)*np.exp(-tt*9)
     return x
-for k,p in enumerate([1.0,0.93,1.07,0.97,0.88]): add(thud(p),[43.05,43.6,44.1,44.65,45.15][k],pan=(k-2)*0.08,g=0.25+0.02*k)
+for k,p in enumerate([1.0,0.93,1.07,0.97,0.88]): add(thud(p),W([43.05,43.6,44.1,44.65,45.15][k]),pan=(k-2)*0.08,g=0.25+0.02*k)
 # procession: dhol + manjira
 def dhol(lo=True):
     n=int(0.4*SR); tt=np.arange(n)/SR; f=(90 if lo else 220)*(1+0.5*np.exp(-tt*30)); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*(8 if lo else 16))
@@ -64,21 +65,21 @@ phrase(T(20)+3.2,[(Pa,0.4),(Dha,0.4),(Sa*2,0.6),(Re*2,0.5),(Sa*2,1.0)],0.045)
 # foley: pluck snaps on each fist, whoosh into the time tunnel, rain + thunder under the storm
 def snap():
     n=int(0.12*SR); tt=np.arange(n)/SR; return sosfilt(butter(2,[1800,6000],'bandpass',fs=SR,output='sos'),np.random.randn(n))*np.exp(-tt*60)
-for k,x_ in enumerate([43.05,43.6,44.1,44.65,45.15]): add(snap(),x_-0.04,pan=(k-2)*0.1,g=0.34)
+for k,x_ in enumerate([43.05,43.6,44.1,44.65,45.15]): add(snap(),W(x_)-0.04,pan=(k-2)*0.1,g=0.34)
 def whoosh(d):
     n=int(d*SR); tt=np.arange(n)/SR; x=np.random.randn(n); out_=np.zeros(n); 
     for a in range(0,n,2400):
         fc=300+2500*(a/n); seg=sosfilt(butter(2,[fc*.7,fc*1.3],'bandpass',fs=SR,output='sos'),x[a:a+2400]); out_[a:a+len(seg)]=seg
     return out_*np.sin(np.pi*tt/d)**2
-add(whoosh(2.2),11.1,g=0.10)
+add(whoosh(2.2),W(11.1),g=0.10)
 rn=int(2.6*SR); rain=sosfilt(butter(2,[800,7000],'bandpass',fs=SR,output='sos'),np.random.randn(rn))*env(rn,0.5,1.0)
-add(rain,102.95,g=0.05)
+add(rain,W(102.95),g=0.05)
 def thunder(): n=int(2.0*SR); tt=np.arange(n)/SR; return sosfilt(butter(2,180,'low',fs=SR,output='sos'),np.random.randn(n))*np.exp(-tt*2.2)*np.minimum(1,tt*20)
-add(thunder(),103.3,g=0.35)
+add(thunder(),W(103.3),g=0.35)
 # singing-bowl tones as each vow icon appears
 def bowl(f):
     n=int(2.5*SR); tt=np.arange(n)/SR; return (np.sin(2*np.pi*f*tt)+0.5*np.sin(2*np.pi*f*2.71*tt)*np.exp(-tt*2))*np.exp(-tt*1.3)*(1+0.15*np.sin(2*np.pi*4*tt))*np.minimum(1,tt*200)
-for k,x_ in enumerate([62.35,63.8,64.5,65.9,66.85]): add(bowl([Sa*2,Re*2,Ga*2,Pa*2,Dha*2][k]),x_-0.1,pan=(k-2)*0.15,g=0.035)
+for k,x_ in enumerate([62.35,63.8,64.5,65.9,66.85]): add(bowl([Sa*2,Re*2,Ga*2,Pa*2,Dha*2][k]),W(x_)-0.1,pan=(k-2)*0.15,g=0.035)
 # storm + riser into Mahavira, boom on the name
 def noise(d,lo,hi): n=int(d*SR); return sosfilt(butter(2,[lo,hi],'bandpass',fs=SR,output='sos'),np.random.randn(n))*env(n,0.6,1.0)
 add(noise(3.0,200,1800),T(20)+2.0,g=0.05)
@@ -90,7 +91,7 @@ def braam(d=4.0):
 add(braam(),T(20)+5.82,g=0.20); add(boom(),T(20)+5.82,g=0.22)
 # Duck the music a bit under character lines (near-silent under vow), tail fade
 dk=np.ones(N)
-for n_,lv in ((13,0.45),(6,0.7)):
+for n_,lv in ((13,0.45),(6,0.7),(21,0.8)):
     a,b2=int((T(n_)-0.3)*SR),int((TE(n_)+0.2)*SR); dk[a:b2]=lv
 dk=np.convolve(dk,np.ones(4800)/4800,mode='same'); out*=dk[:,None]
 fo=int(1.5*SR); out[-fo:]*=np.linspace(1,0,fo)[:,None]
