@@ -16,12 +16,12 @@ const SHOTS=[
  // 1 hook: ECG spikes, hands fold on the hospital bed
  {n:1,d:(t,p)=>bedScene(t,p,{spike:1-sm(.3,1,p),bpm:Math.round(mix(118,96,p)),fold:p>.35,mon:.6}),cam:[1.18,1.0],f:[930,480]},
  // 2 Kabir's doha on a scroll (the line everyone knows)
- {n:2,d:(t,p)=>`<rect width="1920" height="1080" fill="${CREAM}"/><g transform="translate(960,420)"><rect x="-260" y="-260" width="520" height="520" rx="26" fill="#fbf3e1" ${S()}/><rect x="-290" y="-290" width="580" height="50" rx="25" fill="${TERRA}" ${S()}/><rect x="-290" y="240" width="580" height="50" rx="25" fill="${TERRA}" ${S()}/>
+ {cut:1,n:2,d:(t,p)=>`<rect width="1920" height="1080" fill="${CREAM}"/><g transform="translate(960,420)"><rect x="-260" y="-260" width="520" height="520" rx="26" fill="#fbf3e1" ${S()}/><rect x="-290" y="-290" width="580" height="50" rx="25" fill="${TERRA}" ${S()}/><rect x="-290" y="240" width="580" height="50" rx="25" fill="${TERRA}" ${S()}/>
   ${tx('दुख में',0,-90,92,TERRA)}${tx('सुमिरन',0,30,110,GOLD,800,'middle',8)}${tx('सब करें',0,150,92,TERRA)}<text x="0" y="225" text-anchor="middle" font-family="'Baloo 2'" font-weight="700" font-size="40" fill="#7a5a4a">संत कबीर</text></g>`,cam:[1.0,1.08],f:[960,420]},
  // 3 why? gold question over the bed, push into the folded hands
  {n:3,d:(t,p)=>bedScene(t,p,{fold:1,glow:sm(.3,1,p)*.8})+`<g opacity="${sm(0,.3,p)}">${tx('क्यों?',960,260,150,GOLD,800,'middle',10)}</g>`,cam:[1.0,1.3],f:[900,540]},
  // 4 Garuda flies to Vishnu (two parts)
- {n:4,ph:0,d:(t,p)=>`<rect width="1920" height="1080" fill="url(#sky)"/>${clouds(t)}${garuda(mix(820,1000,p),mix(520,440,p),.75,t)}`,cam:[1.0,1.08],f:[960,460]},
+ {cut:1,n:4,ph:0,d:(t,p)=>`<rect width="1920" height="1080" fill="url(#sky)"/>${clouds(t)}${garuda(mix(820,1000,p),mix(520,440,p),.75,t)}`,cam:[1.0,1.08],f:[960,460]},
  {n:4,ph:1,d:(t,p)=>`<rect width="1920" height="1080" fill="${NIGHT}"/>${stars(t)}${clouds(t,.5)}<g transform="translate(960,330) scale(.62) translate(-1180,-640)">${vishnuBack(1180,640,1.25,t)}</g><g transform="translate(860,700) scale(.5)">${garudaKneel(t)}</g>`,cam:[1.0,1.05],f:[960,500]},
  // 5 Garuda asks (his own voice): close on Garuda, Vishnu's light above
  {n:5,d:(t,p)=>`<rect width="1920" height="1080" fill="${NIGHT}"/>${stars(t)}<circle cx="1120" cy="120" r="300" fill="url(#halo)" opacity=".8"/><g transform="translate(980,600) scale(.85)">${garudaKneel(t)}</g>${tx('?',1150,330,120,GOLD)}`,cam:[1.05,1.15],f:[980,520]},
@@ -36,18 +36,18 @@ const SHOTS=[
  // 9 baby's vow (own voice): lotus feet above, baby bowing below
  {n:9,d:(t,p)=>`<rect width="1920" height="1080" fill="${NIGHT}"/>${stars(t)}<g transform="translate(960,260) scale(.55) translate(-1200,-640)">${lotusFeet(1200,640,1.0,t)}</g>${baby(960,640,.8,t,{fold:1,eyes:'closed',rot:mix(0,-18,sm(.3,.9,p))})}`,cam:[1.0,1.06],f:[960,460]},
  // 10 the birth wind pushes the baby out: Blender tunnel frames (engine BL) + flash
- {n:10,bl:1,d:(t,p)=>tunnel(t,p)+baby(960,mix(420,560,p),mix(.5,.9,p),t,{eyes:'cry',rot:180,glow:.4}),cam:[1.0,1.1]},
+ {cut:1,n:10,bl:1,d:(t,p)=>tunnel(t,p)+baby(960,mix(420,560,p),mix(.5,.9,p),t,{eyes:'cry',rot:180,glow:.4}),cam:[1.0,1.1]},
  // 11 memory wiped... the promise too
  {n:11,ph:0,d:(t,p)=>`<rect width="1920" height="1080" fill="${CREAM}"/><rect width="1920" height="1080" fill="#fff" opacity="${(1-sm(0,.25,p)).toFixed(2)}"/>${memFrames(t,1-sm(.15,.9,p),960,430,12,mix(.6,1.5,p))}${swaddle(960,560,.95,t,{cry:1})}`,cam:[1.0,1.06],f:[960,500]},
  {n:11,ph:2,d:(t,p)=>`<rect width="1920" height="1080" fill="${PLUM}"/>${swaddle(960,600,.9,t,{})}<g opacity="${1-sm(.1,.9,p)}">${heartThread(960,380,1-p,t)}</g>${tx('वादा भी',960,200,80,CREAM)}`,cam:[1.0,1.05],f:[960,480]},
  // 12 Vishnu tells Garuda one more thing
  {n:12,d:(t,p)=>`<rect width="1920" height="1080" fill="${NIGHT}"/>${stars(t)}${clouds(t,.5)}<g transform="translate(960,330) scale(.62) translate(-1180,-640)">${vishnuBack(1180,640,1.25,t)}</g><g transform="translate(860,760) scale(.5)">${garudaKneel(t)}</g>`,cam:[1.06,1.0],f:[960,500]},
  // 13 Vishnu's verse: one picture per place, as each is named (4 phrases)
- ...[0,1,2,3].map(i=>({n:13,ph:i,d:(t,p)=>FOURK[i][1](t)+`<g opacity="${sm(0,.15,p)}">${tx(FOURK[i][0],960,120,90,GOLD,800,'middle',8)}</g>`,cam:[1.0,1.08],f:[960,480]})),
+ ...[0,1,2,3].map(i=>({cut:1,n:13,ph:i,d:(t,p)=>FOURK[i][1](t)+`<g opacity="${sm(0,.15,p)}">${tx(FOURK[i][0],960,120,90,GOLD,800,'middle',8)}</g>`,cam:[1.0,1.08],f:[960,480]})),
  // 14 if that mind stayed... four lights become one
  {n:14,d:(t,p)=>`<rect width="1920" height="1080" fill="url(#sky)"/>${stars(t)}${['गर्भ','बीमारी','श्मशान','कथा'].map((w,i)=>{const x0=840+(i%2)*240,y0=300+Math.floor(i/2)*300,k=sm(.45,.9,p),x=mix(x0,960,k),y=mix(y0,450,k);return `${lamp(x,y,.8,t+i)}<g opacity="${1-k}">${tx(w,x0,y0+130,50,CREAM)}</g>`}).join('')}<circle cx="960" cy="450" r="${sm(.6,1,p)*380}" fill="url(#lampg)" opacity="${sm(.6,1,p)}"/>`,cam:[1.0,1.06],f:[960,450]},
  // 15 the answer: back on the bed, the womb light inside the patient
- {n:15,ph:0,d:(t,p)=>bedScene(t,p,{fold:1,glow:.7,bpm:84}),cam:[1.0,1.12],f:[900,520]},
+ {cut:1,n:15,ph:0,d:(t,p)=>bedScene(t,p,{fold:1,glow:.7,bpm:84}),cam:[1.0,1.12],f:[900,520]},
  {n:15,ph:2,d:(t,p)=>`<rect width="1920" height="1080" fill="#3a2230"/>${manBust(960,560,1.0,t,{fold:1,eyes:'closed',glow:.6})}<g opacity="${sm(.1,.5,p)}" transform="translate(960,560) scale(.32) translate(-960,-480)"><circle cx="960" cy="480" r="300" fill="url(#caveg)" ${S(6)}/>${baby(960,480,.9,t,{fold:1,glow:0})}</g>${tx('कुछ दिन',960,150,80,GOLD)}`,cam:[1.0,1.08],f:[960,480]},
  // 16 well again, back home, forgets, like at birth
  {n:16,ph:0,d:(t,p)=>home(t)+manBust(mix(780,960,sm(0,.6,p)),620,.75,t,{shirt:SHIRT})+heartThread(mix(780,960,sm(0,.6,p)),690,1-sm(.4,1,p),t),cam:[1.0,1.05],f:[960,520]},
@@ -55,7 +55,7 @@ const SHOTS=[
  // 17 back from the cremation ground, same
  {n:17,d:(t,p)=>river(t)+pyre(1120,620,.6,t)+backFig(mix(960,760,p),760,.8,{col:'#f3f0e6'})+backFig(mix(860,700,p),790,.65,{col:'#f3f0e6',hair:'#6b6b6b'}),cam:[1.0,1.06],f:[960,560]},
  // 18 the fourth place is in our hands: katha
- {n:18,ph:0,d:(t,p)=>`<rect width="1920" height="1080" fill="url(#sky)"/>${stars(t)}${tx('कथा',960,460,230,GOLD,800,'middle',10)}`,cam:[1.08,1.0],f:[960,420]},
+ {cut:1,n:18,ph:0,d:(t,p)=>`<rect width="1920" height="1080" fill="url(#sky)"/>${stars(t)}${tx('कथा',960,460,230,GOLD,800,'middle',10)}`,cam:[1.08,1.0],f:[960,420]},
  {n:18,ph:3,d:(t,p)=>FOURK[3][1](t)+backFig(760,880,.6,{col:'#e89a3c'})+backFig(1160,880,.6,{col:'#2a9d8f'}),cam:[1.0,1.06],f:[960,480]},
  // 19 Aha: no hospital bed needed... at home, hands folded, listening
  {n:19,ph:0,d:(t,p)=>`<g opacity="${1-sm(.3,1,p)}">${bedScene(t,p,{bpm:72})}</g><g opacity="${sm(.3,1,p)}"><rect width="1920" height="1080" fill="#3a2230"/></g>`,cam:[1.0,1.04],f:[960,480]},

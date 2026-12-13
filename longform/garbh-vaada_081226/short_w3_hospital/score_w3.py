@@ -16,6 +16,8 @@ while t<TOT-1:
 # hook: low heartbeat timpani + dark strings (A minor colour)
 for k in range(9): n(TI,33,0.1+k*0.92,0.3,52-k*3)
 for tt,ch in [(0,[45,52,57]),(S(3),[41,48,57])]: [n(ST,p,tt,S(4)-tt+.5,38) for p in ch]
+# theme: flute motif P D S' (womb video's opening call) at each act start
+for t0,v in [(0.4,40),(S(4)-0.2,44),(S(12)-0.5,40)]: phrase(FL,t0,[(67,.5),(69,.5),(72,1.3)],v)
 # story: santoor arpeggio + celesta (womb), pad
 R=random.Random(5);t=S(4)
 while t<S(10):

@@ -2,7 +2,7 @@ document.querySelector('defs').insertAdjacentHTML('beforeend',RIGDEFS);
 const TL=window.TL,LN=TL.lines,TOT=TL.total;
 const key=sh=>{const l=LN.find(x=>x.n==sh.n);return sh.ph!=null?l.ph[sh.ph][1]:l.start+(l.end-l.start)*(sh.a||0)};
 const SH=[...SHOTS].sort((a,b)=>key(a)-key(b));
-const ST=SH.map((sh,i)=>{const first=sh.ph?0:(sh.a||0)==0;return {s:i==0?0:key(sh)-(first?.3:.12)}});
+const ST=SH.map((sh,i)=>{const first=sh.ph?0:(sh.a||0)==0;return {s:i==0?0:key(sh)-(sh.cut?.04:(first?.3:.12))}});
 ST.forEach((s,i)=>s.e=i<ST.length-1?ST[i+1].s:TOT);
 const W1=document.getElementById('world'),W2=document.getElementById('world2'),cap=document.getElementById('cap'),turb=document.getElementById('turb'),gturb=document.getElementById('gturb');
 const XF=.3;
@@ -18,7 +18,7 @@ function phraseAt(t){const L2=LN.find(x=>t>=x.start-.15&&t<=x.end+.3);if(L2&&L2.
  const tot=parts.reduce((a,b)=>a+b.length,0);let acc=0;const u=cl((t-l.start)/(l.end-l.start))*tot;for(const p of parts){acc+=p.length;if(u<=acc)return p}return parts[parts.length-1]}
 function frame(t){W1.setAttribute('filter','url(#ink)');let i=0;ST.forEach((s,j)=>{if(t>=s.s)i=j});
  W1.innerHTML=draw(i,t);W2.innerHTML='';W2.style.opacity=0;
- if(i<ST.length-1&&t>ST[i].e-XF){W2.innerHTML=draw(i+1,t);W2.style.opacity=sm(ST[i].e-XF,ST[i].e,t)}
+ if(i<ST.length-1&&!SH[i+1].cut&&t>ST[i].e-XF){W2.innerHTML=draw(i+1,t);W2.style.opacity=sm(ST[i].e-XF,ST[i].e,t)}
  const hud=document.getElementById('hud');hud.innerHTML='';W1.querySelectorAll('.hud').forEach(n=>n.remove());W2.querySelectorAll('.hud').forEach(n=>n.remove());
  turb.setAttribute('seed',1+Math.floor(t*8)%4);gturb.setAttribute('seed',3+Math.floor(t*12)%6);
  const ph=phraseAt(t);cap.innerHTML=ph?'<span>'+ph+'</span>':'';cap.style.opacity=ph?1:0;
