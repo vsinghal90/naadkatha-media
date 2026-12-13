@@ -1,3 +1,5 @@
+FINAL FILE: ekadashi-rice_final_cut7_141226.mp4 (md5 7008a04ab88b919e468a6b0c9c42fd16), replaces cut 6 (continuity fixes, 14 Dec 12:10 AM IST)
+
 FINAL CUT. Owner picked "Fix the middle, then post at 6" (13 Dec 2026, ~10:56 PM IST) on cut 5; this is cut 6 with that fix.
 Slot: Mon 14 Dec 2026, Instagram 6:00 AM IST (IG-first). YouTube 6 PM IST the same day (post-times test). Instagram via Chrome (Composio IG token expired 10 Dec).
 Technique: reversal (sin is not killed, it is given a hiding place). Lane: katha. Critic (gemini-3.5-flash-lite, only model with quota): 80% and 82.8% on two runs; swings 73 to 83%. Voice margin PASS (13 dB every phrase). Moving footage 73%. No frozen runs (freezedetect 1 s). -15.4 LUFS, peak -1.4 dBTP. 1080x1920, 1:34.
