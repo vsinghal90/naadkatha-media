@@ -145,6 +145,12 @@ function caption(t){
     const tw=X.measureText(c[0]).width;X.fillStyle=`rgba(0,0,10,${0.42*a})`;X.filter='blur(18px)';X.fillRect(-tw/2-40,-60,tw+80,120);X.filter='none';
     X.lineWidth=7;X.strokeStyle=`rgba(0,0,0,${0.85*a})`;X.strokeText(c[0],0,0);X.fillStyle=c[1]?`rgba(255,106,61,${a})`:`rgba(255,255,255,${a})`;X.fillText(c[0],0,0);X.restore();}
 }
+// v12: source tags (owner 14 Dec: "this video needs references")
+const SRC={2:'स्रोत: NASA · क्रैब पल्सर 33.7 ms',4:'स्रोत: Hubble · MyCn18',7:'भागवत पुराण 5.25',8:'भागवत पुराण 5.25.2',9:'स्रोत: NASA · डार्क मैटर',10:'भागवत पुराण 5.25',12:'भागवत पुराण 5.23 · विष्णु पुराण 2.9',13:'भागवत पुराण 5.23.5'};
+function srcTag(t){for(const l of L){const c=SRC[l.n];if(!c)continue;if(t<l.start-0.05||t>l.end+0.3)continue;const a=ss(l.start,l.start+0.3,t)*(1-ss(l.end+0.05,l.end+0.3,t));
+  X.save();X.font='bold 38px Hind';X.textAlign='center';X.textBaseline='middle';const w=X.measureText(c).width;
+  X.fillStyle=`rgba(2,16,20,${0.62*a})`;X.beginPath();X.roundRect(W/2-w/2-28,232,w+56,62,31);X.fill();X.strokeStyle=`rgba(46,200,208,${0.7*a})`;X.lineWidth=2;X.stroke();
+  X.fillStyle=`rgba(230,250,255,${0.95*a})`;X.fillText(c,W/2,264);X.restore();}}
 function label(txt,x,y,a,size=44,col='rgba(255,255,255,A)'){if(a<=0)return;X.save();X.font=`bold ${size}px Hind`;X.textAlign='center';X.lineWidth=5;X.strokeStyle=`rgba(0,0,0,${0.8*a})`;X.strokeText(txt,x,y);X.fillStyle=col.replace('A',a);X.fillText(txt,x,y);X.restore();}
 function beatAt(t,list,dec=0.35){let b=0;for(const d of list){const u=t-d;if(u>=0&&u<dec)b=Math.max(b,1-u/dec);}return b;}
 const R9=rng(99);const DUST=[];for(let i=0;i<70;i++)DUST.push({x:R9()*1.4-0.2,y:R9()*1.4-0.2,r:6+R9()*22,s:0.3+R9(),c:R9()});
@@ -154,7 +160,7 @@ window.__frame=function(t){
   X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.filter='none';
   bg('#02090c','#04141a');
   const T=n=>ln(n).start;
-  const loopBeats=[0.15,0.75,1.35,1.95,2.55].concat(DHAK).concat([77.6,78.2,78.8,79.4,80.0]);
+  const loopBeats=[0.15,0.75,1.35,1.95,2.55].concat(DHAK).concat([77.69,78.29,78.89,79.49,80.09]);
   const bt=beatAt(t,loopBeats);
   let shake=bt*6; X.translate((Math.sin(t*90)*shake)|0,(Math.cos(t*77)*shake)|0);
   {const z=1.06+0.05*Math.sin(t*0.55),r=0.025*Math.sin(t*0.37);X.translate(W/2+18*Math.sin(t*0.45),H/2+14*Math.cos(t*0.33));X.scale(z,z);X.rotate(r);X.translate(-W/2,-H/2);}
@@ -253,7 +259,7 @@ window.__frame=function(t){
   if(!window.__bc){window.__bc=document.createElement('canvas');window.__bc.width=270;window.__bc.height=480;}
   {const b=window.__bc.getContext('2d');b.globalCompositeOperation='copy';b.filter='blur(5px)';b.drawImage(cv,0,0,270,480);
    X.save();X.globalCompositeOperation='lighter';X.globalAlpha=0.32;X.imageSmoothingQuality='high';X.drawImage(window.__bc,0,0,W,H);X.restore();}
-  caption(t);
+  caption(t);srcTag(t);
   // fade to the loop
   const tot=TL.total; const f=ss(tot-1.0,tot,t); if(f>0){X.setTransform(1,0,0,1,0,0);X.fillStyle=`rgba(3,4,12,${f})`;X.fillRect(0,0,W,H);}
 };

@@ -13,7 +13,7 @@ def pluck(f,d=3.0):
     n=int(d*SR); tt=np.arange(n)/SR; x=sum((1/k**1.2)*np.sin(2*np.pi*f*k*tt*(1+0.0007*k))*np.exp(-tt*(0.8+0.25*k)) for k in range(1,14)); return x*np.minimum(1,tt*80)
 seq=[f0*1.5/2,f0,f0,f0/2]
 k=0; s=0.0
-while s<77.2:
+while s<77.29:
     add(pluck(seq[k%4]),s,pan=[-.3,.2,.3,-.1][k%4],g=0.03); s+=0.55; k+=1
 # pads per act
 def pad(freqs,dur,bright=1.0):
@@ -53,7 +53,7 @@ for b in [T(4)+3.4, T(7), T(11)]: add(boom(),b-0.15,g=0.22)
 # bells on reveals
 def bell(f):
     n=int(4*SR); tt=np.arange(n)/SR; return sum(a*np.sin(2*np.pi*f*r*tt)*np.exp(-tt*dk) for a,r,dk in [(1,1,1.2),(.5,2.76,2),(.3,5.4,3),(.2,8.9,4)])
-for b,f in [(T(4)+3.6,f0*4),(T(7)+0.3,f0*3),(45.4,f0*4),(T(10)+1.2,f0*3),(T(12),f0*4),(T(13)+3.2,f0*6),(T(14)+0.2,f0*4)]: add(bell(f),b,pan=0.2,g=0.08)
+for b,f in [(T(4)+3.6,f0*4),(T(7)+0.3,f0*3),(45.73,f0*4),(T(10)+1.2,f0*3),(T(12),f0*4),(T(13)+3.2,f0*6),(T(14)+0.2,f0*4)]: add(bell(f),b,pan=0.2,g=0.08)
 # whoosh when outer stars fly apart, riser into the third sign
 def noise_sweep(dur,up=True):
     n=int(dur*SR); x=np.random.randn(n); from scipy.signal import butter,sosfilt
@@ -93,11 +93,11 @@ o,_=sf.read('orch.wav'); o=o[:N]
 de=np.ones(len(o)); a0,a1,b0=int((T(14)+1.4)*SR),int((T(14)+2.2)*SR),int((T(15)+2.1)*SR); de[a0:a1]=np.linspace(1,0.55,a1-a0); de[a1:b0]=0.55; de[b0:b0+SR]=np.linspace(0.55,1,min(SR,len(o)-b0))
 out[:len(o)]+=o*0.55*de[:,None]
 # v7: clear the bed before the closing thap beats so each hit lands clean
-d0,d1=int(77.15*SR),int(77.55*SR); duck=np.ones(N); d0=int(76.6*SR); duck[d0:d1]=np.linspace(1,0.45,d1-d0); duck[d1:]=np.linspace(0.45,0.3,N-d1); out*=duck[:,None]
-for b in [77.6,78.2,78.8,79.4,80.0]: add(dhak(),b,g=0.3)
+d0,d1=int(77.24*SR),int(77.64*SR); duck=np.ones(N); d0=int(76.69*SR); duck[d0:d1]=np.linspace(1,0.45,d1-d0); duck[d1:]=np.linspace(0.45,0.3,N-d1); out*=duck[:,None]
+for b in [77.69,78.29,78.89,79.49,80.09]: add(dhak(),b,g=0.3)
 irl=np.random.randn(int(3.5*SR))*np.exp(-np.arange(int(3.5*SR))/SR*1.6); irl/=np.sqrt(np.sum(irl**2))
 hall=np.convolve(dhak()[:int(0.8*SR)],irl)*0.5
-for b in [77.6,78.8,80.0]: add(hall,b,g=0.3)
+for b in [77.69,78.89,80.09]: add(hall,b,g=0.3)
 from scipy.signal import butter,sosfiltfilt
 out=sosfiltfilt(butter(2,35,'highpass',fs=SR,output='sos'),out,axis=0)
 out*=0.9/np.abs(out).max(); sf.write('score.wav',out.astype(np.float32),SR); print('ok',TOT)

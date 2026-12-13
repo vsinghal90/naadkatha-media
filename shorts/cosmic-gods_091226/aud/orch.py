@@ -32,7 +32,7 @@ for j in range(15):
     s=T(12)+2.0+j*0.34; ce.notes.append(pm.Note(velocity=60,pitch=majp[j%6]+(12 if j>8 else 0),start=s,end=s+1.0))
 chord(hn,[N('D3'),N('A3'),N('D4'),N('F#4')],T(14)-0.05,TOT-0.8,85); swell(hn,T(14)-0.05,T(14)+1.5,70,120)
 tp.notes.append(pm.Note(velocity=115,pitch=N('D2'),start=T(14)-0.1,end=T(14)+2))
-for i in m.instruments: swell(i,77.3,78.0,110,0,8) if i.name!='timpani' else None
+for i in m.instruments: swell(i,77.39,78.09,110,0,8) if i.name!='timpani' else None
 
 # bansuri-like motif (GM 73 flute): theme after the hook, again in the third sign, full on the Aha
 fl=inst(73,'flute')
