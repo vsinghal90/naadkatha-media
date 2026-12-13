@@ -15,9 +15,9 @@ while t<TOT-1:
     t+=5
 # hook: low heartbeat timpani + dark strings (A minor colour)
 for k in range(9): n(TI,33,0.1+k*0.92,0.3,52-k*3)
-for tt,ch in [(0,[45,52,57]),(S(3),[41,48,57])]: [n(ST,p,tt,S(4)-tt+.5,38) for p in ch]
+for tt,ch in [(0,[45,52,57]),(S(3),[41,48,57])]: [n(ST,p,tt,S(4)-tt+.5,30) for p in ch]
 # theme: flute motif P D S' (womb video's opening call) at each act start
-for t0,v in [(0.4,40),(S(4)-0.2,44),(S(12)-0.5,40)]: phrase(FL,t0,[(67,.5),(69,.5),(72,1.3)],v)
+for t0,v in [(0.4,26),(S(4)-0.2,44),(S(12)-0.5,40)]: phrase(FL,t0,[(67,.5),(69,.5),(72,1.3)],v)
 # story: santoor arpeggio + celesta (womb), pad
 R=random.Random(5);t=S(4)
 while t<S(10):
@@ -25,7 +25,7 @@ while t<S(10):
         if t>=S(10):break
         n(DU,p,t,1.1,40);t+=0.34
     t+=0.34
-t=S(6)
+t=S(7)
 while t<S(10)-.5: n(CL,R.choice([72,74,76,79,81]),t,1.4,36);t+=R.choice([.7,1.0,1.3])
 [n(PD,p,S(4),S(10)-S(4),30) for p in [45,52,60]]
 # vow: strings swell under baby + flute answer

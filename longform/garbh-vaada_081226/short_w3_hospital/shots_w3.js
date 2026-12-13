@@ -14,7 +14,7 @@ function bedScene(t,p,o={}){return ward(t)+monitor(1090,210,o.mon??.5,t,{spike:o
 const FOURK=[['गर्भ',(t)=>W(t)+baby(960,470,.8,t,{fold:1,eyes:'closed',glow:.8})],['बीमारी',(t)=>bedScene(t,0,{fold:1})],['श्मशान',(t)=>river(t)+pyre(960,640,.75,t)+backFig(810,700,.6,{col:'#f3f0e6'})],['कथा',(t)=>`<rect width="1920" height="1080" fill="#5a3a2a"/><rect y="760" width="1920" height="320" fill="#7a4a3a" ${S()}/>${vachak(960,430,.95,t)}${lamp(790,700,.6,t)}${lamp(1130,700,.6,t)}`]];
 const SHOTS=[
  // 1 hook: ECG spikes, hands fold on the hospital bed
- {n:1,d:(t,p)=>bedScene(t,p,{spike:1-sm(.3,1,p),bpm:Math.round(mix(118,96,p)),fold:p>.35,mon:.6}),cam:[1.18,1.0],f:[930,480]},
+ {n:1,d:(t,p)=>bedScene(t,p,{spike:1-sm(.3,1,p),bpm:Math.round(mix(118,96,p)),fold:p>.35,mon:.6}),cam:[1.0,1.22],f:[1040,330]},
  // 2 Kabir's doha on a scroll (the line everyone knows)
  {cut:1,n:2,d:(t,p)=>`<rect width="1920" height="1080" fill="${CREAM}"/><g transform="translate(960,420)"><rect x="-260" y="-260" width="520" height="520" rx="26" fill="#fbf3e1" ${S()}/><rect x="-290" y="-290" width="580" height="50" rx="25" fill="${TERRA}" ${S()}/><rect x="-290" y="240" width="580" height="50" rx="25" fill="${TERRA}" ${S()}/>
   ${tx('दुख में',0,-90,92,TERRA)}${tx('सुमिरन',0,30,110,GOLD,800,'middle',8)}${tx('सब करें',0,150,92,TERRA)}<text x="0" y="225" text-anchor="middle" font-family="'Baloo 2'" font-weight="700" font-size="40" fill="#7a5a4a">संत कबीर</text></g>`,cam:[1.0,1.08],f:[960,420]},
@@ -25,10 +25,8 @@ const SHOTS=[
  {n:4,ph:1,d:(t,p)=>`<rect width="1920" height="1080" fill="${NIGHT}"/>${stars(t)}${clouds(t,.5)}<g transform="translate(960,330) scale(.62) translate(-1180,-640)">${vishnuBack(1180,640,1.25,t)}</g><g transform="translate(860,700) scale(.5)">${garudaKneel(t)}</g>`,cam:[1.0,1.05],f:[960,500]},
  // 5 Garuda asks (his own voice): close on Garuda, Vishnu's light above
  {n:5,d:(t,p)=>`<rect width="1920" height="1080" fill="${NIGHT}"/>${stars(t)}<circle cx="1120" cy="120" r="300" fill="url(#halo)" opacity=".8"/><g transform="translate(980,600) scale(.85)">${garudaKneel(t)}</g>${tx('?',1150,330,120,GOLD)}`,cam:[1.05,1.15],f:[980,520]},
- // 6 seventh month, the baby wakes
- {n:6,d:(t,p)=>W(t)+baby(960,480,1.0,t,{eyes:p<.55?'closed':'open',glow:mix(.3,1,sm(.4,.8,p))})+`<g opacity="${sm(0,.25,p)}">${tx('सातवाँ महीना',960,150,70,CREAM)}</g>`,cam:[1.0,1.08],f:[960,480]},
  // 7 dark, tight, hundreds of past births
- {n:7,ph:0,d:(t,p)=>W(t,{dark:mix(.2,.5,p)})+baby(960,480,1.15,t,{eyes:'wide',glow:.25}),cam:[1.12,1.0],f:[960,480]},
+ {n:7,ph:0,d:(t,p)=>W(t,{dark:mix(.2,.5,p)})+baby(960,480,1.15,t,{eyes:'wide',glow:.25}),cam:[1.0,1.4],f:[975,400]},
  {n:7,ph:2,d:(t,p)=>W(t,{dark:.35})+memFrames(t,1,960,440,Math.floor(mix(4,18,sm(0,.8,p))),.62)+baby(960,520,.75,t,{eyes:'wide',glow:.4})+tx('सैकड़ों जन्म',960,150,70,CREAM),cam:[1.0,1.1],f:[960,480]},
  // 8 cries, folds hands, promises
  {n:8,ph:0,d:(t,p)=>W(t,{dark:.3})+baby(960,480,1.25,t,{eyes:'cry',tear:1,glow:.3}),cam:[1.05,1.15],f:[960,440]},
@@ -45,7 +43,7 @@ const SHOTS=[
  // 13 Vishnu's verse: one picture per place, as each is named (4 phrases)
  ...[0,1,2,3].map(i=>({cut:1,n:13,ph:i,d:(t,p)=>FOURK[i][1](t)+`<g opacity="${sm(0,.15,p)}">${tx(FOURK[i][0],960,120,90,GOLD,800,'middle',8)}</g>`,cam:[1.0,1.08],f:[960,480]})),
  // 14 if that mind stayed... four lights become one
- {n:14,d:(t,p)=>`<rect width="1920" height="1080" fill="url(#sky)"/>${stars(t)}${['गर्भ','बीमारी','श्मशान','कथा'].map((w,i)=>{const x0=840+(i%2)*240,y0=300+Math.floor(i/2)*300,k=sm(.45,.9,p),x=mix(x0,960,k),y=mix(y0,450,k);return `${lamp(x,y,.8,t+i)}<g opacity="${1-k}">${tx(w,x0,y0+130,50,CREAM)}</g>`}).join('')}<circle cx="960" cy="450" r="${sm(.6,1,p)*380}" fill="url(#lampg)" opacity="${sm(.6,1,p)}"/>`,cam:[1.0,1.06],f:[960,450]},
+ {n:14,d:(t,p)=>`<rect width="1920" height="1080" fill="url(#sky)"/>${stars(t)}${['गर्भ','बीमारी','श्मशान','कथा'].map((w,i)=>{const x0=840+(i%2)*240,y0=300+Math.floor(i/2)*300,k=sm(.45,.9,p),x=mix(x0,960,k),y=mix(y0,450,k);return `${lamp(x,y,.8,t+i)}<g opacity="${1-k}">${tx(w,x0,y0+130,50,CREAM)}</g>`}).join('')}<circle cx="960" cy="450" r="${sm(.6,1,p)*380}" fill="url(#lampg)" opacity="${sm(.6,1,p)}"/>`,cam:[1.2,1.0],f:[960,450]},
  // 15 the answer: back on the bed, the womb light inside the patient
  {cut:1,n:15,ph:0,d:(t,p)=>bedScene(t,p,{fold:1,glow:.7,bpm:84}),cam:[1.0,1.12],f:[900,520]},
  {n:15,ph:2,d:(t,p)=>`<rect width="1920" height="1080" fill="#3a2230"/>${manBust(960,560,1.0,t,{fold:1,eyes:'closed',glow:.6})}<g opacity="${sm(.1,.5,p)}" transform="translate(960,560) scale(.32) translate(-960,-480)"><circle cx="960" cy="480" r="300" fill="url(#caveg)" ${S(6)}/>${baby(960,480,.9,t,{fold:1,glow:0})}</g>${tx('कुछ दिन',960,150,80,GOLD)}`,cam:[1.0,1.08],f:[960,480]},
