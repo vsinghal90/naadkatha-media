@@ -45,7 +45,7 @@ S = {
  'L14': [('C','village',0.2,.5,None),('P','p06_shadow_village',IN,.5,None)],
  'L15': [('C','hells',0.2,.5,None),('P','p07_hells_yama',OUT,.5,None)],
  'L16': [('X','title',(2,'यमलोक की पुकार','The cry from Yama\'s world'),1,None)],
- 'L17': [('C','garuda',0.6,.5,None),('P','p05_vishnu_garuda',IN,.5,None)],
+ 'L17': [('C','garuda',0.0,.2,None),('P','p05_vishnu_garuda',IN,.8,None)],
  'L18': [('P','p01_vishnu_yama_gate',IN,1,('embers',))],
  'L19': [('P','p07_hells_yama',(1.25,1.25,.3,.5,.75,.5),1,('compass',))],
  'L20': [('C','hells',1.5,1,('counter',))],

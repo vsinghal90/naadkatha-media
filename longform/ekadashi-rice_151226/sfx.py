@@ -54,5 +54,8 @@ add(cr/np.abs(cr).max(),t0,.16,.3,1.0)
 # low thud under crumble + melt start
 th=(np.sin(2*np.pi*48*np.arange(int(1.2*SR))/SR)*np.exp(-np.arange(int(1.2*SR))/(.25*SR))).astype(np.float32)
 for k in ('L35','L36'): add(th,L[k]['t']-.05,.5,.005,.3)
+# soft tick as each body-part label draws (L08-L13), critic v5
+tk=(np.sin(2*np.pi*2400*np.arange(int(.06*SR))/SR)*np.exp(-np.arange(int(.06*SR))/(.012*SR))).astype(np.float32)
+for k in ('L08','L09','L10','L11','L12','L13'): add(tk,L[k]['t']+.05,.18,.002,.04)
 sf.write('sfx.wav',out[:int(TOT*SR)],SR)
 print('sfx ok',np.abs(out).max())
