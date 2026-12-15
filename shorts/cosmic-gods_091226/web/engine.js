@@ -122,7 +122,7 @@ function shishu(cx,cy,s,a,t,draw,parts){
   // milky way band on belly
   if(parts.mw>0){for(const m of MW){const [x,y]=P(m.p);X.fillStyle=`rgba(150,242,230,${0.35*parts.mw*a})`;X.fillRect(x,y,2,2);}glow(...P([-0.22,0.32]),0.3*s,'rgba(51,222,225,A)',0.18*parts.mw*a);}
   const line=(arr,d,col,lw)=>{const n=arr.length-1,u=d*n;X.strokeStyle=col;X.lineWidth=lw;X.shadowColor=col;X.shadowBlur=20;X.beginPath();X.moveTo(...P(arr[0]));for(let i=1;i<=n;i++){if(i-1>u)break;const f=cl(u-(i-1));X.lineTo(...P([lerp(arr[i-1][0],arr[i][0],f),lerp(arr[i-1][1],arr[i][1],f)]));}X.stroke();X.shadowBlur=0;};
-  line(SHI,draw,`rgba(255,122,82,${0.85*a})`,4);line(SHI2,cl(draw*1.2-0.2),`rgba(255,122,82,${0.6*a})`,3);
+  line(SHI,draw,`rgba(255,122,82,${0.95*a})`,6.5);line(SHI2,cl(draw*1.2-0.2),`rgba(255,122,82,${0.75*a})`,4.5);
   for(const q of SHI.concat(SHI2)){const [x,y]=P(q);glow(x,y,10,'rgba(255,255,255,A)',a*cl(draw*2));}
   // eye
   glow(...P([-0.08,0.86]),14,'rgba(255,214,198,A)',a*cl(draw*2-1));
@@ -188,9 +188,9 @@ function purushaScene(t,N,A){
   const hl={moon:ss(10.22,10.7,t),sun:ss(11.78,12.2,t),sky:ss(13.1,13.6,t),earth:ss(14.68,15.1,t),big:ss(N(4),N(4)+3.5,t)};
   purushaFig(W/2,cy,h,A*(0.6+0.4*ss(0,0.6,t)),t,hl,0.25+0.75*ss(0,1.6,t));
   const L=(txt,dx,dy,a0,col)=>label(txt,W/2+dx,cy+dy*h,a0*A*(1-ss(N(4)-0.4,N(4),t)),46,col);
-  L('चाँद = मन',250,-0.51,ss(10.3,10.8,t),'rgba(230,250,255,A)');
-  L('सूरज = आँखें',-250,-0.40,ss(11.85,12.3,t),'rgba(255,186,160,A)');
-  L('आकाश = नाभि',260,-0.06,ss(13.15,13.6,t),'rgba(120,225,232,A)');
+  L('चाँद = मन',250,-0.51,ss(10.3,10.8,t)*(1-0.55*ss(11.85,12.3,t)),'rgba(230,250,255,A)');
+  L('सूरज = आँखें',-250,-0.40,ss(11.85,12.3,t)*(1-0.55*ss(13.15,13.6,t)),'rgba(255,186,160,A)');
+  L('आकाश = नाभि',260,-0.06,ss(13.15,13.6,t)*(1-0.55*ss(14.75,15.2,t)),'rgba(120,225,232,A)');
   L('धरती = पैर',-250,0.47,ss(14.75,15.2,t),'rgba(150,215,255,A)');
   label('विराट पुरुष = भगवान का ब्रह्मांड जितना रूप',W/2,1560,A*ss(N(2)+1.8,N(2)+2.4,t)*(1-ss(N(3)-0.3,N(3)+0.2,t)),48,'rgba(255,214,198,A)');
   // line 4: the sun-eye rises and floods the frame with dawn light
@@ -258,7 +258,7 @@ window.__frame=function(t){
       serpent(0,0,0.95,a*(1-ss(T(9),T(9)+0.6,t)),t,vis,ss(T(7)+0.6,T(7)+2.2,t));
       // Earth like a mustard seed on the middle hood
       const hx=0,hy=-500;const e=ss(T(8)+1.2,T(8)+2.2,t)*(1-ss(T(9),T(9)+0.6,t));
-      glow(hx,hy*0.95,22,'rgba(27,222,225,A)',e);X.fillStyle=`rgba(36,222,225,${e})`;X.beginPath();X.arc(hx,hy*0.95,5,0,7);X.fill();label('धरती',hx,hy*0.95-34,e*(1-ss(T(8)+4.5,T(8)+5,t)),30,'rgba(45,222,225,A)');
+      glow(hx,hy*0.95,22,'rgba(27,222,225,A)',e);X.fillStyle=`rgba(36,222,225,${e})`;X.beginPath();X.arc(hx,hy*0.95,7,0,7);X.fill();label('धरती',hx,hy*0.95-38,e*(1-ss(T(8)+4.5,T(8)+5,t)),40,'rgba(45,222,225,A)');
       X.restore();
       
     }
@@ -288,9 +288,9 @@ window.__frame=function(t){
       const s=lerp(640,520,zoomOut),y=lerp(640,600,zoomOut);
       const parts={mw:ss(T(13),T(13)+0.8,t),sap:ss(T(13)+1.5,T(13)+2.3,t),dh:ss(T(13)+3.2,T(13)+3.8,t)};
       shishu(cx,y,s,a,t,ss(T(12)+2.0,T(12)+7.0,t),parts);
-      label('ध्रुव तारा',cx+0.16*s,y-0.14*s-70,ss(T(12)+0.6,T(12)+1.4,t)*(1-ss(T(12)+2,T(12)+2.6,t))+parts.dh*(1-zoomOut),44,'rgba(255,214,198,A)');
-      label('आकाशगंगा',cx-0.42*s,y+0.5*s,parts.mw*(1-zoomOut),40,'rgba(150,242,230,A)');
-      label('सप्तर्षि',cx-0.2*s,y+0.14*s,parts.sap*(1-zoomOut),40,'rgba(255,214,198,A)');
+      label('ध्रुव तारा',cx+0.16*s,y-0.14*s-70,Math.min(1,ss(T(12)+0.6,T(12)+1.4,t)*(1-ss(T(12)+2,T(12)+2.6,t))+Math.max(parts.dh,parts.sap))*(1-zoomOut),52,'rgba(255,214,198,A)');
+      label('आकाशगंगा',cx-0.42*s,y+0.5*s,parts.mw*(1-zoomOut),50,'rgba(150,242,230,A)');
+      label('सप्तर्षि',cx-0.2*s,y+0.14*s,parts.sap*(1-zoomOut),50,'rgba(255,214,198,A)');
       // the whole sky: damru, coil and Shishumara together, a person looking up
       if(zoomOut>0){purushaFig(230,470,300,0.75*zoomOut,t,null);
         X.save();X.globalCompositeOperation='lighter';X.strokeStyle=`rgba(42,210,225,${0.35*zoomOut})`;X.lineWidth=6;X.beginPath();for(let i=0;i<=120;i++){const th=i/120*4*Math.PI+t*0.2;const r=60+i*0.6;const x=850+Math.cos(th)*r,y2=420+Math.sin(th)*r*0.6;i?X.lineTo(x,y2):X.moveTo(x,y2);}X.stroke();X.restore();
