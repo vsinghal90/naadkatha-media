@@ -430,19 +430,27 @@ def overlay(fr, ov, t, D, gt=None):
 # ---------- centre shot reader ----------
 def shot_reader(kind, src, arg, n, t0=0):
     if arg == 'BODY': z0, z1 = bodyz(t0), bodyz(t0 + n / FPS); arg = (z0, z1, .5, .42, .5, .42)
+    OP = '/home/user/ekl/op/'
     if kind == 'C':
         f = CL[src]; st = arg; cd = dur(f); need = n / FPS; sp = 1.0
         if st + need > cd:
             sp = (cd - st) / need
             if sp < .6: print('FREEZE WARNING', src, round(need, 2), 'clip has', round(cd - st, 2)); sp = max(sp, .3)
-        fg = f"[0:v]trim=start={st},setpts=(PTS-STARTPTS)/{sp:.4f},fps={FPS},scale=608:1080:force_original_aspect_ratio=increase,crop=608:1080"
-        inp = ['-i', f]
+        plate = OP + 'c_' + src + '.jpg'
+        # full 16:9: widened first-frame plate (slow push) + the live clip in the centre, feathered into it
+        zf = f"(1.0+0.035*on/{max(1,n-1)})"
+        flt = (f"[1:v]scale=3840:2160,zoompan=z='{zf}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1920x1080:fps={FPS},setsar=1[bg];"
+               f"[0:v]trim=start={st},setpts=(PTS-STARTPTS)/{sp:.4f},fps={FPS},scale=608:1080:force_original_aspect_ratio=increase,crop=608:1080,setsar=1,split[c1][c2];"
+               f"[c2]scale=160:90,boxblur=20:3,scale=1920:1080,setsar=1,format=gbrp[sp];[bg]format=gbrp[bg1];[bg1][sp]blend=all_mode=screen:all_opacity=0.45[bg2];"
+               f"[c1]format=rgba[fg0];[2:v]format=gray,scale=608:1080[m];[fg0][m]alphamerge[fg];[bg2][fg]overlay=656:0,format=rgb24[o]")
+        inp = ['-i', f, '-loop', '1', '-framerate', str(FPS), '-i', plate, '-loop', '1', '-framerate', str(FPS), '-i', OP + 'feather_608.png']
     else:
-        f = SINB if src == 'SINB' else P(src); z0, z1, cx0, cy0, cx1, cy1 = arg
+        wide = OP + ('SINB' if src == 'SINB' else src) + '.jpg'
+        z0, z1, cx0, cy0, cx1, cy1 = arg
+        cx0, cx1 = (656 + cx0 * 608) / 1920, (656 + cx1 * 608) / 1920
         zf = f"({z0}+({z1}-{z0})*on/{max(1,n-1)})"; cx = f"({cx0}+({cx1}-{cx0})*on/{max(1,n-1)})"; cy = f"({cy0}+({cy1}-{cy0})*on/{max(1,n-1)})"
-        fg = f"[0:v]scale=1216:2160,zoompan=z='{zf}':x='max(0,min(iw-iw/zoom,{cx}*iw-iw/zoom/2))':y='max(0,min(ih-ih/zoom,{cy}*ih-ih/zoom/2))':d={n}:s=608x1080:fps={FPS}"
-        inp = ['-loop', '1', '-framerate', str(FPS), '-i', f]
-    flt = fg + ",setsar=1,split[f1][f2];[f2]scale=480:-2,crop=480:270,boxblur=12:2,scale=1920:1080,eq=brightness=-0.2:saturation=0.7,colorbalance=bs=0.12:gs=0.06:rs=-0.1[bg];[bg][f1]overlay=656:0,format=rgb24[o]"
+        flt = f"[0:v]scale=3840:2160,zoompan=z='{zf}':x='max(0,min(iw-iw/zoom,{cx}*iw-iw/zoom/2))':y='max(0,min(ih-ih/zoom,{cy}*ih-ih/zoom/2))':d={n}:s=1920x1080:fps={FPS},setsar=1,format=rgb24[o]"
+        inp = ['-loop', '1', '-framerate', str(FPS), '-i', wide]
     cmd = ['ffmpeg', '-v', 'error'] + inp + ['-filter_complex', flt, '-map', '[o]', '-frames:v', str(n), '-f', 'rawvideo', '-']
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=10 ** 8)
     last = None
@@ -472,7 +480,7 @@ def main(start=0, end=None, out='v.mp4'):
                 t = i / FPS; gt = t0 + t
                 fr = next(gen) if gen else scene(src, arg, t, n / FPS)
                 if kind in ('C', 'P'):
-                    blend(fr, FRAME); overlay(fr, ov, t, n / FPS, gt)
+                    overlay(fr, ov, t, n / FPS, gt)
                 if not lt['chap'] and gt >= lt['t'] - 0.1:
                     c = caption(k); blend(fr, c, (W - c.shape[1]) // 2, H - c.shape[0] - 12)
                 if gt < 0.25: fr = (fr.astype(np.uint16) * int(255 * gt / .25) // 255).astype(np.uint8)
@@ -492,7 +500,7 @@ if __name__ == '__main__':
             else:
                 g = shot_reader(kind, src, arg, int(tt * FPS) + 1)
                 for fr in g: pass
-                blend(fr, FRAME); overlay(fr, ov, tt, 3)
+                overlay(fr, ov, tt, 3)
             c = caption(k); blend(fr, c, (W - c.shape[1]) // 2, H - c.shape[0] - 12)
             Image.fromarray(fr).save(f'test_{k}.jpg', quality=85)
     else:
