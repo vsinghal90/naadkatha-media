@@ -11,8 +11,10 @@ def shimmer(d=1.1):
     s=sum(np.sin(2*np.pi*f*(1+0.002*np.sin(2*np.pi*5*t+k))*t+k)/(1+k*0.6) for k,f in enumerate([2093,2637,3136,3951,4699]))
     nz=bp(rng.standard_normal(n),3000,9000)*0.5
     tail=np.exp(-np.maximum(t-d,0)); return (s*0.25+nz)*e
-def ring(d=1.4):
-    n=int(d*SR); t=np.arange(n)/SR; return sum(np.sin(2*np.pi*f*t)*np.exp(-t*(2.5+k)) for k,f in enumerate([1568,2349,3136]))*0.3
+def ring(d=3.0):
+    n=int(d*SR); t=np.arange(n)/SR; dry=sum(np.sin(2*np.pi*f*t)*np.exp(-t*(1.2+0.5*k))*(1-np.exp(-t*60)) for k,f in enumerate([523.25,784,1046.5]))*0.3
+    ir=rng.standard_normal(int(1.8*SR))*np.exp(-np.arange(int(1.8*SR))/SR*3.0); wet=np.convolve(dry,ir)[:n]; wet/=np.abs(wet).max()+1e-9
+    return 0.5*dry+0.25*wet
 def whoosh(d=1.0):
     n=int(d*SR); t=np.arange(n)/SR; x=rng.standard_normal(n); y=np.zeros(n); seg=n//20
     for i in range(20):
@@ -20,7 +22,7 @@ def whoosh(d=1.0):
         y[a:b]+=bp(x[a:b],c*0.6,c*1.6)*np.hanning(b-a)
     return y*np.sin(np.pi*t/d)**1.5
 def tick(f=4200):
-    n=int(0.12*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*f*t)*np.exp(-t*45)
+    n=int(0.6*SR); t=np.arange(n)/SR; f=f/2; return np.sin(2*np.pi*f*t)*np.exp(-t*9)*(1-np.exp(-t*200))*0.7
 def subswell(d=3.2):
     n=int(d*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*(38+6*t/d)*t)*np.sin(np.pi*t/d)**2
 # reveals (time the thing appears)
