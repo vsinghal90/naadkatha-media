@@ -1,7 +1,7 @@
 # Own score for the Ekadashi rice long form: pretty_midi notes per chapter -> fluidsynth FluidR3_GM.
 import json, random, subprocess, pretty_midi as pm
 TL = json.load(open('tl.json')); TOT = TL['TOT']; L = {x['k']: x for x in TL['L']}
-ch = [0] + [L[k]['t'] - .7 for k in ('L05', 'L16', 'L26', 'L33', 'L44', 'L50', 'L62')] + [TOT]
+ch = [0] + [L[k]['t'] - .7 for k in ('L06', 'L17', 'L27', 'L34', 'L45', 'L50', 'L63')] + [TOT]
 # sections: 0 hook, 1 sin, 2 yama, 3 vishnu day, 4 fear, 5 laugh, 6 why rice, 7 mother
 MOOD = ['dark', 'dark', 'dark', 'warm', 'dark', 'warm', 'warm', 'warm']
 mid = pm.PrettyMIDI(initial_tempo=70); R = random.Random(4)
@@ -38,9 +38,8 @@ for s in range(8):
             k = max(0, min(9, k + R.choice([-2, -1, 1, 2])))
             n(FL, sc(k) + 12, t + 1.4, 1.8, 48); n(FL, sc(k + R.choice([-1, 1])) + 12, t + 3.3, 2.2, 44)
             t += 6.5
-    if s > 0:  # chapter card: bells + timp
-        for j, p in enumerate([Sa + 24, Sa + 31, Sa + 36]): n(BL, p, a + .7 + j * .25, 2.5, 50)
-        n(TI, Sa - 12, a + .7, 2, 56)
+    if s > 0:  # cut 5: no chapter cards; one soft bell marks the story turn
+        n(BL, Sa + 31, a + .5, 2.5, 34)
 # hits on visible action
 for k, dt, v in [('L01', 0.0, 110), ('L35', 0.0, 105), ('L45', 0.0, 80), ('L49', 0.2, 90), ('L23', -.25, 70)]:
     n(TK, 36, L[k]['t'] + dt, 1.5, v); n(TI, Sa - 12, L[k]['t'] + dt, 2.0, v - 10)

@@ -60,6 +60,8 @@ S = {
  'L28': [('P','p08_vishnu_compassion',IN,1,None)],
  'L29': [('X','moon',('flow',),1,None)],
  'L30': [('X','moon',('eleven',),1,None)],
+ 'L30b': [('C','devi_form',0.3,1,None)],
+ 'L30c': [('X','moon',('eleven',),1,None)],
  'L31': [('P','p10_family_fast',IN,1,None)],
  'L32': [('C','souls',0.4,1,None)],
  'L33': [('X','title',(4,'पाप पुरुष का डर','The fear of the Man of Sin'),1,None)],
@@ -79,7 +81,7 @@ S = {
  'L47': [('C','devi_form',0.3,1,None)],
  'L48': [('P','p03_sin_at_feet',OUT,1,('vanish',))],
  'L49': [('C','grains',2.0,.55,None),('P','p13_grains_smoke',IN,.45,None)],
- 'L50': [('X','title',(6,'तो चावल ही क्यों?','So why rice?'),1,None)],
+ 'L50': [('C','plate',0.0,1,None)],
  'L51': [('X','thali',('rice',),1,None)],
  'L52': [('X','thali',('anna',),1,None)],
  'L53': [('X','thali',('all',),1,None)],
@@ -436,14 +438,10 @@ def shot_reader(kind, src, arg, n, t0=0):
         if st + need > cd:
             sp = (cd - st) / need
             if sp < .6: print('FREEZE WARNING', src, round(need, 2), 'clip has', round(cd - st, 2)); sp = max(sp, .3)
-        plate = OP + 'c_' + src + '.jpg'
-        # full 16:9: widened first-frame plate (slow push) + the live clip in the centre, feathered into it
-        zf = f"(1.0+0.035*on/{max(1,n-1)})"
-        flt = (f"[1:v]scale=3840:2160,zoompan=z='{zf}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1920x1080:fps={FPS},setsar=1[bg];"
-               f"[0:v]trim=start={st},setpts=(PTS-STARTPTS)/{sp:.4f},fps={FPS},scale=608:1080:force_original_aspect_ratio=increase,crop=608:1080,setsar=1,split[c1][c2];"
-               f"[c2]scale=160:90,boxblur=20:3,scale=1920:1080,setsar=1,format=gbrp[sp];[bg]format=gbrp[bg1];[bg1][sp]blend=all_mode=screen:all_opacity=0.45[bg2];"
-               f"[c1]format=rgba[fg0];[2:v]format=gray,scale=608:1080[m];[fg0][m]alphamerge[fg];[bg2][fg]overlay=656:0,format=rgb24[o]")
-        inp = ['-i', f, '-loop', '1', '-framerate', str(FPS), '-i', plate, '-loop', '1', '-framerate', str(FPS), '-i', OP + 'feather_608.png']
+        # cut 5: pre-blended 16:9 clip (widen_clip.py: AI-widened plate tracks the clip camera, light matched, 110 px soft seam)
+        wf = OP + 'w/' + src + '.mp4'
+        flt = f"[0:v]trim=start={st},setpts=(PTS-STARTPTS)/{sp:.4f},fps={FPS},scale=1920:1080,setsar=1,format=rgb24[o]"
+        inp = ['-i', wf]
     else:
         wide = OP + ('SINB' if src == 'SINB' else src) + '.jpg'
         z0, z1, cx0, cy0, cx1, cy1 = arg
