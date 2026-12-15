@@ -192,7 +192,7 @@ function purushaScene(t,N,A){
   L('सूरज = आँखें',-250,-0.40,ss(11.85,12.3,t),'rgba(255,186,160,A)');
   L('आकाश = नाभि',260,-0.06,ss(13.15,13.6,t),'rgba(120,225,232,A)');
   L('धरती = पैर',-250,0.47,ss(14.75,15.2,t),'rgba(150,215,255,A)');
-  0&&label('विराट पुरुष',W/2,1560,A*ss(N(2)+1.5,N(2)+2.2,t)*(1-ss(N(3)-0.3,N(3)+0.2,t)),60,'rgba(255,122,82,A)');
+  label('विराट पुरुष = भगवान का ब्रह्मांड जितना रूप',W/2,1560,A*ss(N(2)+1.8,N(2)+2.4,t)*(1-ss(N(3)-0.3,N(3)+0.2,t)),48,'rgba(255,214,198,A)');
   // line 4: the sun-eye rises and floods the frame with dawn light
   const dawn=ss(N(4),N(4)+3.2,t)*(1-ss(N(5)-0.4,N(5)+0.3,t));if(dawn>0){X.save();const g=X.createLinearGradient(0,H,0,H*0.3);g.addColorStop(0,`rgba(255,122,82,${0.32*dawn})`);g.addColorStop(1,'rgba(255,122,82,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();}
 }
@@ -236,7 +236,7 @@ window.__frame=function(t){
   let shake=bt*6; X.translate((Math.sin(t*90)*shake)|0,(Math.cos(t*77)*shake)|0);
   {const z=1.06+0.05*Math.sin(t*0.55),r=0.025*Math.sin(t*0.37);X.translate(W/2+18*Math.sin(t*0.45),H/2+14*Math.cos(t*0.33));X.scale(z,z);X.rotate(r);X.translate(-W/2,-H/2);}
   // v8: punch-in cuts (hard scale steps, 2-frame snap) so the camera grammar is not one continuous drift
-  {const P=[[0,1,540,900],[11.78,1.28,540,470],[13.1,1,540,900],[16.9,1.3,540,450],[N(5),1,540,900],
+  {const P=[[0,1,540,900],[6.4,1.18,540,640],[8.3,1,540,900],[11.78,1.28,540,470],[13.1,1,540,900],[16.9,1.3,540,450],[N(5),1,540,900],
             [N(5)+2.5,1.22,540,620],[N(6),1,540,900],[N(7)+1.6,1.16,540,920],[N(7)+5.55,1,540,920],
             [49.32,1.15,700,700],[51.0,1,540,900],[67.9,1.25,412,760],[69.2,1.25,640,560],[N(13)-0.1,1,540,900]];
    let i=0;while(i+1<P.length&&t>=P[i+1][0])i++;const c=P[i],p=i>0?P[i-1]:c;const k=cl((t-c[0])/0.07);
