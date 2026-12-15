@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambarisha and Durvasa Short, cut 7</title>
+<meta name="claude:search" content="A video preview page for a vertical devotional Short about a king, a sage and a spinning divine discus. The viewer plays the video with a seek bar and can save it to a phone. Dark teal page with an orange button and short notes on the cut.">
+<style>
+body{margin:0;background:#0b1a1f;color:#f3e9d8;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px}
+.wrap{width:min(92vw,405px);aspect-ratio:9/16;background:#000;border-radius:12px;overflow:hidden}
+video{width:100%;height:100%;display:block}
+.row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap;justify-content:center}
+a.btn{background:#e2682b;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+.notes{max-width:560px;font-size:15px;line-height:1.5}
+</style></head><body>
+<h2 style="margin:4px 0 10px">Ambarisha and Durvasa · cut 7</h2>
+<div class="wrap"><video id="v" src="cut7.mp4" controls playsinline preload="metadata"></video></div>
+<div class="row"><a class="btn" id="dl" href="#" style="display:none">Download to phone</a></div>
+<div class="notes">
+<p><b>What is new in cut 7:</b> 61% of the runtime is now real moving clips (cut 6 was 30%). Nine new clips: the sage running to Brahma and to Shiva, across the ocean and the Yamuna, falling at Vishnu's feet, the king at the gate, the king's water sip, and a modern woman breaking her Ekadashi fast with a sip of water at the end. Still to come: lip-sync for Vishnu and the king, sound effects, and the critic pass.</p>
+<p><b>Voices:</b> narrator Yashraj at a calm, followable pace. Vishnu speaks in his fixed voice (Algieba), the king in his own (Avinash). Voice at least 13.5 dB above the music on every phrase.</p>
+<p><b>Length:</b> 2:21. Script v12 as passed by the script gate.</p>
+</div>
+<script>
+{(async()=>{const d=await window.claude?.use?.("downloads");if(!d)return;const b=document.getElementById('dl');b.style.display='';b.onclick=async e=>{e.preventDefault();b.textContent='Preparing...';try{const r=await fetch('cut7.mp4');const blob=await r.blob();await d.save({filename:'ambarisha-durvasa_cut7_151226.mp4',data:blob});}catch(x){}b.textContent='Download to phone';};})();}
+</script></body></html>
