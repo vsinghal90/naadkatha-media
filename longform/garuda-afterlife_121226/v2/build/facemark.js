@@ -1,0 +1,5 @@
+// marks each character's face with an invisible rect.fc so a check can find text over faces
+(function(){const B={soulFig:[-95,-150,190,300],yamadoot:[-120,-200,240,460],person:[-85,-125,170,330],chitragupta:[-140,-190,280,350],yamaB:[-170,-380,340,800],vachak:[-150,-240,300,480],garuda:[-120,-200,240,420],sickBed:[-450,-140,500,260]};const H={soulFig:[0,-96,46,46],yamadoot:[0,-120,62,66],person:[0,-70,48,48],chitragupta:[0,-120,60,64],yamaB:[0,-150,70,80],vachak:[0,-150,68,78],sickBed:[-370,-60,70,70],garuda:[0,-108,54,60]};
+ for(const [n,[cx,cy,rx,ry]] of Object.entries(H)){const f=window[n];if(typeof f!=='function')continue;
+  window[n]=function(){const s=f.apply(this,arguments);const i=s.lastIndexOf('</g>');if(i<0)return s;
+   const b=B[n]||[cx-rx,cy-ry,2*rx,2*ry];return s.slice(0,i)+`<rect class="bd" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" fill="none" stroke="none"/><rect class="fc" x="${cx-rx}" y="${cy-ry}" width="${2*rx}" height="${2*ry}" fill="none" stroke="none"/>`+s.slice(i)}}})();
