@@ -15,8 +15,9 @@ BH = lambda k: Sa + [0, 1, 4, 5, 7, 8, 11][k % 7] + 12 * (k // 7)
 YM = lambda k: Sa + [0, 2, 4, 6, 7, 9, 11][k % 7] + 12 * (k // 7)
 t = 0
 while t < TOT - 2:
-    for j, (p, v) in enumerate([(Sa + 7, 30), (Sa + 12, 26), (Sa + 12, 26), (Sa, 34)]): n(TP, p, t + j * 1.25, 4.6, v)
-    t += 5
+    # 16 Dec: owner heard a constant 'meter' -> no more plucked 1.25 s cycle; one soft held drone note per 10 s
+    n(PD, Sa - 12, t, 10.4, 22); n(PD, Sa - 5, t, 10.4, 16)
+    t += 10
 for s in range(8):
     a, b = ch[s], ch[s + 1]; dark = MOOD[s] == 'dark'; sc = BH if dark else YM
     # pad chord changes every 8 s
@@ -29,7 +30,7 @@ for s in range(8):
     if dark:
         t = a + .4
         while t < b - .6:
-            n(CE, sc(0) - 12, t, .5, 62); n(CE, sc(1) - 12, t + .6, .5, 54); t += 1.6
+            n(CE, sc(0) - 12, t, 3.8, 46); t += 4.0  # held cello, no pulse (was 1.6 s ostinato)
         n(CH, sc(4), a + .5, min(10, b - a), 30)
     else:
         t = a + 1.0; k = 4

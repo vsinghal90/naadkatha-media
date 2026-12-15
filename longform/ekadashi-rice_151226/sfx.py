@@ -28,12 +28,10 @@ for x in sh:
     add(a,x['t'],vol)
 rng=np.random.default_rng(1)
 def noise(d): return rng.standard_normal(int(d*SR)).astype(np.float32)
-def lp(x,a): 
-    y=np.empty_like(x); s=0
-    for i in range(0,len(x),4096):
-        seg=x[i:i+4096]; 
-        y[i:i+4096]=np.convolve(seg,np.ones(a)/a,mode='same')
-    return y
+def lp(x,a):
+    # 16 Dec: was convolved in 4096-sample blocks -> seam every 85 ms = a steady 'meter' rattle; now one pass
+    from scipy.signal import fftconvolve
+    return fftconvolve(x,np.ones(a,np.float32)/a,mode='same').astype(np.float32)
 L={x['k']:x for x in tl['L']}
 # fire bed: chapter 2 hells (L15 .. L25 end)
 t0=L['L15']['t']-.3; t1=L['L27']['t']-.6; d=t1-t0
