@@ -54,10 +54,11 @@ def heart():
 for k in [5,8,16,24,33,38,46,53]:put(sfx,bell(),S(k)-.8,.10)
 for k in range(17,22):put(sfx,bell(sa*6,3),S(k),.05)   # one small bell per day
 # heartbeat on the deathbed, slowing, stops at line 11
-x=S(9)-1;gap=1.0
+x=S(9)-1;gap=1.0;hb=np.zeros(N);g=1.0
 while x<S(11)+1.2:
-    for o,a in [(0,1),(.28,.6)]:put(sfx,heart(),x+o,a*.5)
-    x+=gap;gap*=1.06
+    for o,a in [(0,1),(.30+rng.uniform(-.03,.05),.55)]:put(hb,heart(),x+o,a*.6*g)
+    x+=gap+rng.uniform(-.05,.18);gap*=1.08;g*=.95
+sfx+=lp(hb,160)*1.4
 # shot-time hits (same formula as engine: start = line.start + dur*a - .35 if a==0)
 def shot(n,a,b,p):
     ls,le=S(n),E(n);s=ls+(le-ls)*a-(.35 if a==0 else 0);e=ls+(le-ls)*b
@@ -67,12 +68,22 @@ for h in HITS:put(sfx,boom(),h,.55)
 put(sfx,snap(),shot(14,0,1,.7),.35)
 put(sfx,boom(1.6),shot(51,0,1,0)+.1,.25)  # four-armed form swell
 json.dump(HITS,open('hits.json','w'))
-bed=(mus*.16+sfx)*.8
-fade=np.clip(t/1.5,0,1)*np.clip((TOT-t)/3,0,1);bed*=fade
-sf.write('bed.wav',bed,SR)
+
+# stereo wide wind with rumble, stereo water, louder pour on the foot washing
+nzR=rng.standard_normal(N)
+windR=bp(nzR,200,900)*(1+.6*np.sin(2*np.pi*.13*t+1)+.3*np.sin(2*np.pi*.31*t))
+rumble=lp(rng.standard_normal(N),90)*3
+waterR=bp(rng.standard_normal(N),500,4000)*(.6+.4*np.abs(np.sin(2*np.pi*.53*t)))
+w0=S(52)+(E(52)-S(52))*.6
+pourg=env([(0,0),(w0,0),(w0+.15,1),(E(52)+.3,.8),(E(52)+1.0,0),(TOT,0)])
+pour=hp(rng.standard_normal(N),1200)*(.7+.3*np.sin(2*np.pi*7*t))
+base=sfx-wind*wg*.22-water*wag*.12
+L_=mus*.16+base+wind*wg*.3+rumble*wg*.12+water*wag*.14+pour*pourg*.05
+R_=mus*.16+base+windR*wg*.3+rumble*wg*.12+waterR*wag*.14+pour*pourg*.05
+fade=np.clip(t/1.5,0,1)*np.clip((TOT-t)/3,0,1)
+L_*=fade*.8;R_*=fade*.8
+sf.write('bed.wav',np.stack([L_,R_],1),SR)
 for lang in ['hi','en']:
-    v,_=sf.read(f'vo_{lang}.wav');v=np.pad(v,(0,max(0,N-len(v))))[:N]
-    m=v*.92+bed;m=m/np.abs(m).max()*.93;sf.write(f'mix_{lang}.wav',m,SR)
-# loudness-ish report: music vs voice rms in speech
-sp=np.abs(uniform_filter1d(v,4410))>0.02
-print('voice/bed dB in speech',round(20*np.log10(np.sqrt((v[sp]**2).mean())/np.sqrt((bed[sp]**2).mean())),1))
+    v,_=sf.read(f'vo_{lang}.wav');v=np.pad(v,(0,max(0,N-len(v))))[:N]*.92
+    m=np.stack([v+L_,v+R_],1);m=m/np.abs(m).max()*.89;sf.write(f'mix_{lang}.wav',m,SR)
+print('ok')
