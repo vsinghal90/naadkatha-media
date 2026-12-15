@@ -3,7 +3,7 @@
 const W=1080,H=1920;
 const cv=document.getElementById('c'); const X=cv.getContext('2d');
 const TL=window.TIMELINE; const L=TL.lines; const ln=n=>L[n-1];
-const DHAK=[10.73,11.37,12.07];
+const DHAK=[];
 // ---------- helpers
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -137,7 +137,7 @@ function trails(cx,cy,a,t,len){X.save();X.globalCompositeOperation='lighter';con
 function person(a){X.save();const hg=X.createLinearGradient(0,1500,0,1720);hg.addColorStop(0,'rgba(12,98,99,0)');hg.addColorStop(1,`rgba(21,138,144,${0.6*a})`);X.fillStyle=hg;X.fillRect(0,1500,1080,220);X.fillStyle=`rgba(5,6,14,${a})`;X.beginPath();X.moveTo(0,1700);X.quadraticCurveTo(540,1560,1080,1680);X.lineTo(1080,1920);X.lineTo(0,1920);X.fill();
   X.translate(560,1560);X.scale(1.5,1.5);X.beginPath();X.arc(0,-118,22,0,7);X.fill();X.beginPath();X.moveTo(-26,-95);X.lineTo(26,-95);X.lineTo(22,-20);X.lineTo(14,30);X.lineTo(-14,30);X.lineTo(-22,-20);X.fill();X.restore();}
 // ---------- captions
-const CAP={1:['शिव जी का डमरू?',0],2:['हर सेकंड... 30 बार',0],3:['धक... धक... धक...',0],4:['बिल्कुल डमरू जैसा',1],5:['एक में थाप... दूसरे में आकार',0],6:['दो और बातें',0],7:['शेषनाग',1],8:['सरसों के दाने जैसी धरती',0],9:['अनदेखी चीज़ थामे है',1],10:['शेष... जो बचा रहे',1],11:['तीसरी बात',0],12:['शिशुमार',1],14:['भगवान का रूप',1],15:['थाप सुनिए',0]};
+const CAP={1:['पूरे आसमान में भी?',0],2:['ऋग्वेद... विराट पुरुष',1],3:['चाँद... सूरज... आकाश... धरती',0],4:['विराट रूप की आँख',1],5:['शेषनाग',1],6:['सरसों के दाने जैसी धरती',0],7:['अनदेखी चीज़ थामे है',1],8:['आसमान की गंगा',1],9:['विष्णु पद से... आसमान में',0],10:['आकाशगंगा',1],11:['शिशुमार',1],12:['भगवान विष्णु का रूप',1],13:['पूरा आसमान ही उनका रूप',1],14:['ऋषियों की नज़र से',0]};
 function caption(t){
   for(const l of L){const c=CAP[l.n];if(!c)continue;if(t<l.start-0.05||t>l.end+0.25)continue;
     const a=ss(l.start-0.05,l.start+0.2,t)*(1-ss(l.end+0.05,l.end+0.25,t));const pop=1+0.08*(1-ss(l.start,l.start+0.25,t));
@@ -146,7 +146,7 @@ function caption(t){
     X.lineWidth=7;X.strokeStyle=`rgba(0,0,0,${0.85*a})`;X.strokeText(c[0],0,0);X.fillStyle=c[1]?`rgba(255,106,61,${a})`:`rgba(255,255,255,${a})`;X.fillText(c[0],0,0);X.restore();}
 }
 // v12: source tags (owner 14 Dec: "this video needs references")
-const SRC={2:'स्रोत: NASA · क्रैब पल्सर 33.7 ms',4:'स्रोत: Hubble · MyCn18',7:'भागवत पुराण 5.25',8:'भागवत पुराण 5.25.2',9:'स्रोत: NASA · डार्क मैटर',10:'भागवत पुराण 5.25',12:'भागवत पुराण 5.23 · विष्णु पुराण 2.9',13:'भागवत पुराण 5.23.5'};
+const SRC={2:'ऋग्वेद 10.90.13-14 · पुरुष सूक्त',5:'भागवत पुराण 5.25',6:'भागवत पुराण 5.25.2',7:'स्रोत: NASA · डार्क मैटर',9:'भागवत पुराण 5.17.1-3',11:'भागवत पुराण 5.23',12:'भागवत 5.23.4-8 · विष्णु पुराण 2.9'};
 function srcTag(t){for(const l of L){const c=SRC[l.n];if(!c)continue;if(t<l.start-0.05||t>l.end+0.3)continue;const a=ss(l.start,l.start+0.3,t)*(1-ss(l.end+0.05,l.end+0.3,t));
   X.save();X.font='bold 38px Hind';X.textAlign='center';X.textBaseline='middle';const w=X.measureText(c).width;
   X.fillStyle=`rgba(2,16,20,${0.62*a})`;X.beginPath();X.roundRect(W/2-w/2-28,232,w+56,62,31);X.fill();X.strokeStyle=`rgba(46,200,208,${0.7*a})`;X.lineWidth=2;X.stroke();
@@ -156,56 +156,99 @@ function beatAt(t,list,dec=0.35){let b=0;for(const d of list){const u=t-d;if(u>=
 const R9=rng(99);const DUST=[];for(let i=0;i<70;i++)DUST.push({x:R9()*1.4-0.2,y:R9()*1.4-0.2,r:6+R9()*22,s:0.3+R9(),c:R9()});
 function neardust(t,a){X.save();X.globalCompositeOperation='lighter';for(const d of DUST){const x=((d.x*W+t*40*d.s+Math.sin(t*0.45)*60*d.s)%(W*1.4)+W*1.4)%(W*1.4)-W*0.2,y=d.y*H+Math.cos(t*0.33)*50*d.s;glow(x,y,d.r*2.2,d.c<0.5?'rgba(45,222,225,A)':'rgba(255,158,124,A)',0.10*a);}X.restore();}
 // ---------- main
+
+// ---------- Virat Purusha: a constellation figure with four arms (Rigveda 10.90.13-14)
+const PJ={H:[0,-0.40],Nk:[0,-0.33],LS:[-0.12,-0.30],RS:[0.12,-0.30],LE1:[-0.25,-0.37],LH1:[-0.30,-0.50],RE1:[0.25,-0.37],RH1:[0.30,-0.50],
+ LE2:[-0.24,-0.20],LH2:[-0.33,-0.08],RE2:[0.24,-0.20],RH2:[0.33,-0.08],C:[0,-0.22],V:[0,-0.07],LP:[-0.09,0.02],RP:[0.09,0.02],LK:[-0.11,0.22],RK:[0.11,0.22],LF:[-0.13,0.44],RF:[0.13,0.44]};
+const PE=[['Nk','LS'],['Nk','RS'],['LS','LE1'],['LE1','LH1'],['RS','RE1'],['RE1','RH1'],['LS','LE2'],['LE2','LH2'],['RS','RE2'],['RE2','RH2'],['Nk','C'],['C','V'],['V','LP'],['V','RP'],['LP','LK'],['LK','LF'],['RP','RK'],['RK','RF'],['LS','C'],['RS','C']];
+const RPD=rng(123);const PD=[];{const TH={C:0.075,V:0.07,LP:0.045,RP:0.045,LK:0.035,RK:0.035,LE1:0.028,RE1:0.028,LE2:0.028,RE2:0.028};
+ PE.forEach(e=>{const w=Math.max(TH[e[0]]||0.03,TH[e[1]]||0.03);const n=Math.round(420*w/0.05);for(let i=0;i<n;i++){const u=RPD();const g=(RPD()+RPD()+RPD()-1.5)/1.5;const a=PJ[e[0]],b=PJ[e[1]];const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);PD.push({x:a[0]+dx*u-dy/L*g*w,y:a[1]+dy*u+dx/L*g*w,s:RPD(),c:RPD()});}});
+ for(let i=0;i<500;i++){const r=Math.sqrt(RPD())*0.06,th=RPD()*6.283;PD.push({x:Math.cos(th)*r,y:-0.40+Math.sin(th)*r,s:RPD(),c:RPD()});}
+ for(let i=0;i<900;i++){const g=(RPD()+RPD()-1);PD.push({x:g*0.13,y:-0.30+RPD()*0.30,s:RPD(),c:RPD()});}}
+function purushaFig(cx,cy,h,a,t,hl,draw=1){if(a<=0)return;const P=k=>[cx+PJ[k][0]*h,cy+PJ[k][1]*h];
+  X.save();X.globalCompositeOperation='lighter';X.lineCap='round';
+  // star-dust body: the figure is made of the sky itself
+  {const da=a*cl(draw*1.3-0.2);if(da>0){glow(cx,cy-0.15*h,h*0.42,'rgba(20,120,140,A)',0.22*da);const r=Math.max(1.6,h*0.0022);for(const d of PD){const tw=0.55+0.45*Math.sin(t*(1.5+d.s*3)+d.s*50);X.fillStyle=d.c<0.07?`rgba(255,150,120,${0.8*da*tw})`:d.c<0.6?`rgba(90,205,215,${0.45*da*tw})`:`rgba(230,250,255,${0.6*da*tw})`;X.fillRect(cx+d.x*h,cy+d.y*h,r,r);}}}
+  PE.forEach((e,i)=>{const d=cl(draw*PE.length-i);if(d<=0)return;const [x1,y1]=P(e[0]),[x2,y2]=P(e[1]);X.strokeStyle=`rgba(120,225,232,${0.55*a})`;X.lineWidth=Math.max(2,h*0.004);X.beginPath();X.moveTo(x1,y1);X.lineTo(x1+(x2-x1)*d,y1+(y2-y1)*d);X.stroke();});
+  for(const k in PJ){const [x,y]=P(k);const tw=0.7+0.3*Math.sin(t*3+x*0.05);glow(x,y,h*0.03,'rgba(200,245,250,A)',0.5*a*tw);X.fillStyle=`rgba(240,252,255,${a})`;X.beginPath();X.arc(x,y,Math.max(2.5,h*0.005),0,7);X.fill();}
+  // head ring
+  {const [x,y]=P('H');X.strokeStyle=`rgba(120,225,232,${0.55*a})`;X.lineWidth=Math.max(2,h*0.004);X.beginPath();X.arc(x,y,h*0.055,0,7);X.stroke();}
+  // little symbols in the four hands: conch, disc, mace, lotus as star-dots in kumkum
+  for(const k of ['LH1','RH1','LH2','RH2']){const [x,y]=P(k);glow(x,y,h*0.035,'rgba(255,122,82,A)',0.55*a);}
+  if(hl){const [hx,hy]=P('H');
+    if(hl.moon>0){const m=hl.moon*a;const mx=hx,my=hy-h*0.11;glow(mx,my,h*0.07,'rgba(220,245,255,A)',0.6*m);X.fillStyle=`rgba(235,250,255,${m})`;const R=h*0.03;X.beginPath();X.arc(mx,my,R,0.35*Math.PI,1.65*Math.PI,false);X.bezierCurveTo(mx-R*0.2,my-R*0.6,mx-R*0.2,my+R*0.6,mx+R*Math.cos(0.35*Math.PI),my+R*Math.sin(0.35*Math.PI));X.fill();}
+    if(hl.sun>0){const sN=hl.sun*a;const R=h*0.05*(1+hl.big*1.4);glow(hx,hy,R*3.2,'rgba(255,150,110,A)',0.42*sN);glow(hx,hy,R*1.5,'rgba(255,214,198,A)',0.7*sN);X.fillStyle=`rgba(255,248,240,${sN})`;X.beginPath();X.arc(hx,hy,R*0.7,0,7);X.fill();
+      X.strokeStyle=`rgba(255,122,82,${0.6*sN})`;X.lineWidth=3;for(let i=0;i<16;i++){const th=i/16*6.283+t*0.2;X.beginPath();X.moveTo(hx+Math.cos(th)*R*1.1,hy+Math.sin(th)*R*1.1);X.lineTo(hx+Math.cos(th)*R*(1.9+0.2*Math.sin(t*4+i)),hy+Math.sin(th)*R*(1.9+0.2*Math.sin(t*4+i)));X.stroke();}}
+    if(hl.sky>0){const [vx,vy]=P('V');const k=hl.sky*a;for(let r=1;r<=3;r++){X.strokeStyle=`rgba(46,200,208,${0.5*k/r})`;X.lineWidth=4;X.beginPath();X.ellipse(vx,vy,h*0.06*r*(1+0.1*Math.sin(t*2)),h*0.035*r,0,0,7);X.stroke();}glow(vx,vy,h*0.12,'rgba(46,200,208,A)',0.35*k);}
+    if(hl.earth>0){const ex=cx,ey=cy+h*0.47;const k=hl.earth*a;glow(ex,ey,h*0.05,'rgba(90,190,230,A)',0.5*k);const g=X.createRadialGradient(ex-h*0.008,ey-h*0.008,1,ex,ey,h*0.02);g.addColorStop(0,`rgba(140,220,255,${k})`);g.addColorStop(1,`rgba(20,90,130,${k})`);X.fillStyle=g;X.beginPath();X.arc(ex,ey,h*0.02,0,7);X.fill();}
+  }
+  X.restore();}
+function purushaScene(t,N,A){
+  const grow=ss(2.6,4.5,t), h=lerp(560,1400,grow), cy=lerp(900,1010,grow);
+  const hl={moon:ss(10.22,10.7,t),sun:ss(11.78,12.2,t),sky:ss(13.1,13.6,t),earth:ss(14.68,15.1,t),big:ss(N(4),N(4)+3.5,t)};
+  purushaFig(W/2,cy,h,A*(0.6+0.4*ss(0,0.6,t)),t,hl,0.25+0.75*ss(0,1.6,t));
+  const L=(txt,dx,dy,a0,col)=>label(txt,W/2+dx,cy+dy*h,a0*A*(1-ss(N(4)-0.4,N(4),t)),46,col);
+  L('चाँद = मन',250,-0.51,ss(10.3,10.8,t),'rgba(230,250,255,A)');
+  L('सूरज = आँखें',-250,-0.40,ss(11.85,12.3,t),'rgba(255,186,160,A)');
+  L('आकाश = नाभि',260,-0.06,ss(13.15,13.6,t),'rgba(120,225,232,A)');
+  L('धरती = पैर',-250,0.47,ss(14.75,15.2,t),'rgba(150,215,255,A)');
+  0&&label('विराट पुरुष',W/2,1560,A*ss(N(2)+1.5,N(2)+2.2,t)*(1-ss(N(3)-0.3,N(3)+0.2,t)),60,'rgba(255,122,82,A)');
+  // line 4: the sun-eye rises and floods the frame with dawn light
+  const dawn=ss(N(4),N(4)+3.2,t)*(1-ss(N(5)-0.4,N(5)+0.3,t));if(dawn>0){X.save();const g=X.createLinearGradient(0,H,0,H*0.3);g.addColorStop(0,`rgba(255,122,82,${0.32*dawn})`);g.addColorStop(1,'rgba(255,122,82,0)');X.fillStyle=g;X.fillRect(0,0,W,H);X.restore();}
+}
+// ---------- the Ganga of the sky (Bhagavata 5.17): from Vishnu's foot past Dhruva and the Saptarshi into the Milky Way
+const GP=[[290,275],[520,300],[800,520],[720,760],[440,900],[360,1150],[560,1460],[840,1820]];
+function gpath(u){const n=GP.length-1;const f=cl(u)*n;const i=Math.min(n-1,Math.floor(f)),k=f-i;const p0=GP[Math.max(0,i-1)],p1=GP[i],p2=GP[i+1],p3=GP[Math.min(n,i+2)];
+  const c=(a,b,c2,d)=>0.5*((2*b)+(-a+c2)*k+(2*a-5*b+4*c2-d)*k*k+(-a+3*b-3*c2+d)*k*k*k);return [c(p0[0],p1[0],p2[0],p3[0]),c(p0[1],p1[1],p2[1],p3[1])];}
+const RG=rng(77);const GPT=[];for(let i=0;i<4200;i++){const g=(RG()+RG()+RG()-1.5)/1.5;GPT.push({u:RG(),o:g,s:0.5+RG(),c:RG()});}
+const SAPT=[[330,860],[372,842],[410,860],[452,872],[470,915],[520,930],[512,975]];
+function gangaScene(t,N){
+  const A=ss(N(8)-0.6,N(8)+0.4,t)*(1-ss(N(11)-0.3,N(11)+0.6,t));if(A<=0)return;
+  starfield(t,0,0,1.0,0.015*t,A);
+  const foot=ss(N(8)+0.1,N(8)+0.9,t), flow=ss(44.0,52.6,t), band=ss(N(10),N(10)+2.5,t);
+  // Vishnu pada: footprint (sole + five toes) in kumkum light
+  if(foot>0){X.save();X.translate(255,360);X.rotate(-0.5);X.globalCompositeOperation='lighter';const a=foot*A;glow(0,0,170,'rgba(255,122,82,A)',0.35*a);
+    X.strokeStyle=`rgba(255,122,82,${0.9*a})`;X.lineWidth=5;X.beginPath();X.ellipse(0,20,52,95,0,0,7);X.stroke();
+    [[-34,-92,13],[-13,-104,14],[10,-106,15],[31,-99,13],[48,-82,11]].forEach(([x,y,r])=>{X.beginPath();X.arc(x,y,r,0,7);X.stroke();});
+    X.fillStyle=`rgba(255,214,198,${0.35*a})`;X.beginPath();X.ellipse(0,20,46,88,0,0,7);X.fill();X.restore();
+    label('विष्णु पद',255,530,ss(46.5,47.1,t)*A*(1-ss(49.2,49.8,t)),46,'rgba(255,186,160,A)');}
+  // the river of light
+  X.save();X.globalCompositeOperation='lighter';
+  for(const p of GPT){const u=(p.u+t*0.035*p.s)%1;if(u>flow)continue;const [x,y]=gpath(u);const w=(12+170*Math.pow(u,1.4))*(1+band*0.9);
+    const fade=Math.min(1,(flow-u)*12)*(0.55+0.45*band);const x2=x+p.o*w,y2=y+p.o*w*0.35;
+    X.fillStyle=p.c<0.08?`rgba(255,140,110,${0.9*A*fade})`:p.c<0.55?`rgba(120,225,232,${0.7*A*fade})`:`rgba(235,252,255,${0.8*A*fade})`;const r=p.c<0.08?3.2:2.2;X.fillRect(x2-r/2,y2-r/2,r,r);}
+  for(let i=0;i<=60;i++){const u=i/60;if(u>flow)break;const [x,y]=gpath(u);glow(x,y,(30+180*Math.pow(u,1.4))*(1+band*0.9),'rgba(46,200,208,A)',0.05*A*(0.6+band));}
+  X.restore();
+  // Dhruva and the Saptarshi beside the river
+  const dh=ss(49.3,49.9,t)*A, sp=ss(50.4,51.0,t)*A;
+  if(dh>0){glow(860,500,70,'rgba(235,252,255,A)',0.8*dh);X.fillStyle=`rgba(255,255,255,${dh})`;X.beginPath();X.arc(860,500,8,0,7);X.fill();label('ध्रुव तारा',860,430,dh*(1-band),44,'rgba(235,252,255,A)');}
+  if(sp>0){X.save();X.globalCompositeOperation='lighter';X.strokeStyle=`rgba(255,146,112,${0.6*sp})`;X.lineWidth=3;X.beginPath();SAPT.forEach(([x,y],i)=>i?X.lineTo(x+150,y-10):X.moveTo(x+150,y-10));X.lineTo(SAPT[3][0]+150,SAPT[3][1]-10);X.stroke();
+    SAPT.forEach(([x,y])=>{glow(x+150,y-10,22,'rgba(235,252,255,A)',0.7*sp);X.fillStyle=`rgba(255,255,255,${sp})`;X.beginPath();X.arc(x+150,y-10,5,0,7);X.fill();});X.restore();label('सप्तर्षि',600,1010,sp*(1-band),44,'rgba(255,186,160,A)');}
+  
+}
 window.__frame=function(t){
   X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.filter='none';
   bg('#02090c','#04141a');
-  const T=n=>ln(n).start;
-  const loopBeats=[0.15,0.75,1.35,1.95,2.55].concat(DHAK).concat([77.69,78.29,78.89,79.49,80.09]);
+  const N=n=>ln(n).start;
+  const OLD={1:N(1),2:N(2),3:N(3),4:N(4),5:N(4)+2,6:N(4)+3.5,7:N(5),8:N(6),9:N(7),10:N(8),11:N(11),12:61.3,13:66.6,14:N(13),15:N(14)};const T=n=>OLD[n];
+  const loopBeats=[];
   const bt=beatAt(t,loopBeats);
   let shake=bt*6; X.translate((Math.sin(t*90)*shake)|0,(Math.cos(t*77)*shake)|0);
   {const z=1.06+0.05*Math.sin(t*0.55),r=0.025*Math.sin(t*0.37);X.translate(W/2+18*Math.sin(t*0.45),H/2+14*Math.cos(t*0.33));X.scale(z,z);X.rotate(r);X.translate(-W/2,-H/2);}
   // v8: punch-in cuts (hard scale steps, 2-frame snap) so the camera grammar is not one continuous drift
-  {const P=[[0,1,540,900],[5.55,1.35,540,900],[T(3)-0.15,1,540,900],[T(4)+4.2,1.2,540,900],[T(5),1,540,900],
-            [T(7)+2.5,1.22,540,620],[T(8),1,540,900],[T(9)+1.6,1.16,540,920],[T(9)+5.55,1,540,920],
-            [T(13)+1.45,1.25,412,760],[T(13)+3.15,1.25,640,560],[T(14)-0.1,1,540,900]];
+  {const P=[[0,1,540,900],[11.78,1.28,540,470],[13.1,1,540,900],[16.9,1.3,540,450],[N(5),1,540,900],
+            [N(5)+2.5,1.22,540,620],[N(6),1,540,900],[N(7)+1.6,1.16,540,920],[N(7)+5.55,1,540,920],
+            [49.32,1.15,700,700],[51.0,1,540,900],[67.9,1.25,412,760],[69.2,1.25,640,560],[N(13)-0.1,1,540,900]];
    let i=0;while(i+1<P.length&&t>=P[i+1][0])i++;const c=P[i],p=i>0?P[i-1]:c;const k=cl((t-c[0])/0.07);
    const sc=lerp(p[1],c[1],k),px=lerp(p[2],c[2],k),py=lerp(p[3],c[3],k);
    X.translate(px,py);X.scale(sc,sc);X.translate(-px,-py);}
-  // ---------- ACT 1: damru (0 to T(6)+..)
-  if(t<T(7)){
-    let z=1+t*0.02; starfield(t,0,0,z,0.01*t,1);
-    // 0-3: pulsar inside a faint star-dot damru (the hook's objects)
-    if(t<T(4)){
-      const zoomOut=ss(T(2),T(2)+4,t);
-      {const cut=t>=T(3)-0.15?1:0;X.save();X.translate(W/2,900);X.rotate(cut*0.9);X.scale(1+cut*0.25,1+cut*0.25);X.translate(-W/2,-900);crab(W/2,900,lerp(0.35,1.15,zoomOut)*(1+0.3*ss(T(3)-1,T(4),t)),ss(T(2)-0.5,T(2)+1.5,t),t);X.restore();}
-      pulsar(W/2,900,lerp(2.0,1.0,zoomOut)*(1+0.2*ss(T(3),T(4),t)),1,t,bt);
-      damru(W/2,900,330,0.95*(1-ss(T(2),T(2)+1,t))*(0.75+0.25*bt),'rgba(255,106,61,A)',ss(0,0.5,t),6);
-      label('क्रैब नेब्युला',W/2,1560,ss(T(2)+1,T(2)+1.6,t)*(1-ss(T(4)-0.6,T(4),t)),56,'rgba(150,245,230,A)');
-      if(t>T(3)){const fl=beatAt(t,DHAK,0.25);X.fillStyle=`rgba(165,245,230,${0.75*fl})`;X.fillRect(-20,-20,W+40,H+40);const ring=beatAt(t,DHAK,0.6);if(ring>0){X.strokeStyle=`rgba(150,245,230,${ring})`;X.lineWidth=10*ring;X.beginPath();X.arc(W/2,900,(1-ring)*900+40,0,7);X.stroke();}}
-    }
-    // 12.7-23.7: hourglass, then both
-    if(t>=T(4)-0.6&&t<T(6)){
-      const a=ss(T(4)-0.6,T(4)+0.8,t); const mv=ss(T(5),T(5)+1.5,t);
-      hourglass(lerp(W/2,W*0.7,mv),900,lerp(lerp(500,380,ss(T(4),T(4)+5,t)),260,mv),a,t);
-      label('हॉरग्लास नेब्युला',lerp(W/2,W*0.7,mv),1560,a*(1-mv),56,'rgba(255,198,182,A)');
-      // the damru shape traced over the nebula on "बीच से पतला"
-      const tr=ss(T(4)+3.4,T(4)+5.6,t);
-      damru(lerp(W/2,W*0.7,mv),900,lerp(lerp(500,380,ss(T(4),T(4)+5,t)),260,mv)*0.86,0.9*tr*(1-mv*0.4),'rgba(255,106,61,A)',tr,5);
-      if(mv>0){crab(W*0.28,900,0.5*mv,mv,t);pulsar(W*0.28,900,0.7,mv,t,bt);label('थाप',W*0.28,1560,mv,56,'rgba(150,245,230,A)');label('आकार',W*0.7,1560,mv,56,'rgba(255,106,61,A)');}
-    }
-    // 24-27.7: they merge into one gold damru, which shrinks into the sky; two more points light up
-    if(t>=T(6)){
-      const m=ss(T(6),T(6)+1.4,t);const shrink=ss(T(6)+1.6,T(7)-0.2,t);
-      const cx=lerp(W/2,300,shrink),cy=lerp(900,520,shrink),s=lerp(320,90,shrink);
-      if(m<1){crab(lerp(W*0.28,W/2,m),900,0.5*(1-m),1-m,t);hourglass(lerp(W*0.7,W/2,m),900,260,1-m,t);}
-      damru(cx,cy,s,1,'rgba(255,106,61,A)',1,6);pulsar(cx,cy,0.5*(1-shrink*0.5),0.8,t,bt);
-      const p2=ss(T(6)+2,T(6)+2.6,t),p3=ss(T(6)+2.6,T(6)+3.2,t);
-      glow(780,1050,60,'rgba(42,220,225,A)',p2);label('२',780,1150,p2,64,'rgba(54,222,225,A)');
-      glow(540,1500,60,'rgba(255,146,112,A)',p3);label('३',540,1600,p3,64,'rgba(255,146,112,A)');
-    }
+  // ---------- ACT 1: Virat Purusha (lines 1-4), a constellation figure
+  if(t<N(5)+0.4){
+    const z=1+t*0.015; starfield(t,0,0,z,0.01*t,1-ss(N(5)-0.3,N(5)+0.4,t));
+    purushaScene(t,N,1-ss(N(5)-0.3,N(5)+0.4,t));
   }
   // ---------- ACT 2: Sheshnaag (T7 to T11)
-  if(t>=T(7)-0.4&&t<T(11)){
+  if(t>=T(7)-0.4&&t<N(8)+2.8){
     const a=ss(T(7)-0.4,T(7)+0.8,t);
     starfield(t,0,0,1.05,0.02*t,1);
     if(t<T(9)+0.6){
@@ -222,14 +265,16 @@ window.__frame=function(t){
     if(t>=T(9)){
       const g=ss(T(9),T(9)+0.8,t);
       const esc=ss(T(9)+3.0,T(9)+5.2,t)*(1-ss(T(9)+6.0,T(9)+7.6,t));const halo=ss(T(9)+5.6,T(9)+7.2,t);
-      const fade=1-ss(T(10)+1.2,T(10)+2.6,t);
+      const fade=1-ss(T(10)-0.3,T(10)+0.9,t);
       galaxy(W/2,920,1.05,g*fade,t-T(9),esc,halo);
       label('आकाशगंगा',W/2,450,g*(1-ss(T(9)+2.6,T(9)+3,t)),48,'rgba(165,245,230,A)');
       label('डार्क मैटर',W/2,1560,halo*(1-ss(T(10)-0.2,T(10)+0.3,t)),56,'rgba(51,222,225,A)');
       // "शेष": only the halo-coil remains
-      if(t>T(10)){const r=ss(T(10)+1.2,T(10)+2.6,t);galaxy(W/2,920,1.05,0.001,t-T(9),0,r*(1-ss(T(11)-0.6,T(11),t)));const q=r*(1-ss(T(11)-0.6,T(11),t));if(q>0){X.save();X.globalCompositeOperation='lighter';const rr=rng(91);for(let i=0;i<700;i++){const th=rr()*6.283+(t-T(10))*0.9*(0.5+rr());const rad=200+rr()*420;const yy=920+Math.sin(th)*rad*0.62-((t-T(10))*30*rr())%200;X.fillStyle=`rgba(158,238,230,${q*(0.4+0.6*rr())})`;X.fillRect(W/2+Math.cos(th)*rad,yy,5,5);}X.restore();}}
+      if(false){const r=ss(T(10)+1.2,T(10)+2.6,t);galaxy(W/2,920,1.05,0.001,t-T(9),0,r*(1-ss(T(11)-0.6,T(11),t)));const q=r*(1-ss(T(11)-0.6,T(11),t));if(q>0){X.save();X.globalCompositeOperation='lighter';const rr=rng(91);for(let i=0;i<700;i++){const th=rr()*6.283+(t-T(10))*0.9*(0.5+rr());const rad=200+rr()*420;const yy=920+Math.sin(th)*rad*0.62-((t-T(10))*30*rr())%200;X.fillStyle=`rgba(158,238,230,${q*(0.4+0.6*rr())})`;X.fillRect(W/2+Math.cos(th)*rad,yy,5,5);}X.restore();}}
     }
   }
+  // ---------- ACT 2b: the Ganga of the sky (lines 8-10)
+  if(t>=N(8)-0.6&&t<N(11)+0.6){gangaScene(t,N);}
   // ---------- ACT 3: Shishumara (T11 on)
   if(t>=T(11)-0.4){
     const a=ss(T(11)-0.4,T(11)+0.4,t);
@@ -237,7 +282,7 @@ window.__frame=function(t){
     starfield(t,0,0,1.1,0.03*(t-T(11)),a);
     const tr=ss(T(11),T(12)+1,t)*(1-ss(T(12)+3.5,T(12)+5,t));
     if(tr>0)trails(cx+0.16*640,640-0.14*640,tr,t-T(11),ss(T(11),T(12)+3,t)*1.6);
-    if(t<T(12))label('३',W/2,800,ss(T(11),T(11)+0.3,t)*(1-ss(T(12)-0.3,T(12),t)),240,'rgba(255,122,82,A)');
+    if(t<T(12))label('४',W/2,800,ss(T(11),T(11)+0.3,t)*(1-ss(T(12)-0.3,T(12),t)),240,'rgba(255,122,82,A)');
     if(t>=T(12)){
       const zoomOut=ss(T(14),T(14)+3.5,t);
       const s=lerp(640,520,zoomOut),y=lerp(640,600,zoomOut);
@@ -247,10 +292,10 @@ window.__frame=function(t){
       label('आकाशगंगा',cx-0.42*s,y+0.5*s,parts.mw*(1-zoomOut),40,'rgba(150,242,230,A)');
       label('सप्तर्षि',cx-0.2*s,y+0.14*s,parts.sap*(1-zoomOut),40,'rgba(255,214,198,A)');
       // the whole sky: damru, coil and Shishumara together, a person looking up
-      if(zoomOut>0){damru(250,430,70,0.7*zoomOut,'rgba(255,106,61,A)',1,4);pulsar(250,430,0.35,0.6*zoomOut,t,bt);
+      if(zoomOut>0){purushaFig(230,470,300,0.75*zoomOut,t,null);
         X.save();X.globalCompositeOperation='lighter';X.strokeStyle=`rgba(42,210,225,${0.35*zoomOut})`;X.lineWidth=6;X.beginPath();for(let i=0;i<=120;i++){const th=i/120*4*Math.PI+t*0.2;const r=60+i*0.6;const x=850+Math.cos(th)*r,y2=420+Math.sin(th)*r*0.6;i?X.lineTo(x,y2):X.moveTo(x,y2);}X.stroke();X.restore();
         person(zoomOut);}
-      if(t>T(15)-0.2){const b=beatAt(t,loopBeats,0.3);X.fillStyle=`rgba(255,186,160,${0.18*b})`;X.fillRect(-20,-20,W+40,H+40);}
+      if(false){const b=beatAt(t,loopBeats,0.3);X.fillStyle=`rgba(255,186,160,${0.18*b})`;X.fillRect(-20,-20,W+40,H+40);}
     }
   }
   neardust(t,1);

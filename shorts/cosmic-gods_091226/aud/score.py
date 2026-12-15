@@ -1,7 +1,7 @@
 # Own score for "gods in the sky": tanpura drone, pads per act, damru hits, pulsar buzz (real 33.7 ms period), bells on reveals.
 import numpy as np, soundfile as sf, json
 SR=48000; TL=json.load(open('../vo/timeline.json')); TOT=TL['total']; N=int(TOT*SR); t=np.arange(N)/SR
-L={l['n']:l for l in TL['lines']}; T=lambda n:L[n]['start']
+L={l['n']:l for l in TL['lines']}; NN=lambda n:L[n]['start']; OLD={1:NN(1),2:NN(2),3:NN(3),4:NN(4),5:NN(4)+2,6:NN(4)+3.5,7:NN(5),8:NN(6),9:NN(7),10:NN(8),11:NN(11),12:61.3,13:66.6,14:NN(13),15:NN(14)}; T=lambda n:OLD[n]
 out=np.zeros((N,2))
 def add(x,start,pan=0.0,g=1.0):
     i=int(start*SR); x=x[:max(0,N-i)]
@@ -32,7 +32,7 @@ def buzz(dur):
     click=np.exp(-np.arange(200)/25)*np.sin(np.arange(200)*0.9); 
     for i in range(0,n-200,P): x[i:i+200]+=click
     return x*env(n,0.3,0.8)
-add(buzz(T(4)),0,g=0.22); add(buzz(TOT-T(15)+0.2),T(15)-0.4,g=0.2); add(buzz(4),T(6),g=0.08)
+
 # damru hit: two-membrane drum + rattle
 def dhak(p=1.0):
     n=int(0.6*SR); tt=np.arange(n)/SR; f=190*p*(1+0.6*np.exp(-tt*30))
@@ -45,15 +45,13 @@ def dhak(p=1.0):
     tail=tail+sh; tt3=np.arange(len(tail))/SR; tail[:]+=0.5*np.sin(2*np.pi*(40+30*np.exp(-tt3*8))*tt3)*np.exp(-tt3*3)
     ir=np.random.randn(int(2.4*SR))*np.exp(-np.arange(int(2.4*SR))/SR*2.6); ir/=np.sqrt(np.sum(ir**2))
     wet=np.convolve(tail,ir)[:len(tail)+int(2.4*SR)]; out_=np.zeros(len(wet)); out_[:len(tail)]+=tail; return out_+0.35*wet
-for b in [0.15,0.75,1.35,1.95,2.55]: add(dhak(),b,pan=-.1,g=0.15)
-for b in [10.73,11.37,12.07]: add(dhak(0.9),b,g=0.22)
 # low boom on the damru shape reveal and the third sign
 def boom(): n=int(2.5*SR); tt=np.arange(n)/SR; return np.sin(2*np.pi*(45+40*np.exp(-tt*6))*tt)*np.exp(-tt*1.6)
-for b in [T(4)+3.4, T(7), T(11)]: add(boom(),b-0.15,g=0.22)
+for b in [11.78, 2.64, T(7), T(11)]: add(boom(),b-0.15,g=0.22)
 # bells on reveals
 def bell(f):
     n=int(4*SR); tt=np.arange(n)/SR; return sum(a*np.sin(2*np.pi*f*r*tt)*np.exp(-tt*dk) for a,r,dk in [(1,1,1.2),(.5,2.76,2),(.3,5.4,3),(.2,8.9,4)])
-for b,f in [(T(4)+3.6,f0*4),(T(7)+0.3,f0*3),(45.73,f0*4),(T(10)+1.2,f0*3),(T(12),f0*4),(T(13)+3.2,f0*6),(T(14)+0.2,f0*4)]: add(bell(f),b,pan=0.2,g=0.08)
+for b,f in [(10.22,f0*4),(13.1,f0*3),(14.68,f0*2),(T(7)+0.3,f0*3),(43.6,f0*4),(49.4,f0*6),(50.5,f0*4),(53.3,f0*3),(T(10)+1.2,f0*3),(T(12),f0*4),(T(13)+3.2,f0*6),(T(14)+0.2,f0*4)]: add(bell(f),b,pan=0.2,g=0.08)
 # whoosh when outer stars fly apart, riser into the third sign
 def noise_sweep(dur,up=True):
     n=int(dur*SR); x=np.random.randn(n); from scipy.signal import butter,sosfilt
@@ -94,10 +92,10 @@ de=np.ones(len(o)); a0,a1,b0=int((T(14)+1.4)*SR),int((T(14)+2.2)*SR),int((T(15)+
 out[:len(o)]+=o*0.55*de[:,None]
 # v7: clear the bed before the closing thap beats so each hit lands clean
 d0,d1=int(77.24*SR),int(77.64*SR); duck=np.ones(N); d0=int(76.69*SR); duck[d0:d1]=np.linspace(1,0.45,d1-d0); duck[d1:]=np.linspace(0.45,0.3,N-d1); out*=duck[:,None]
-for b in [77.69,78.29,78.89,79.49,80.09]: add(dhak(),b,g=0.3)
+for b,f in [(77.2,f0*2),(77.9,f0*3),(78.6,f0*4)]: add(bell(f),b,pan=0.1,g=0.12)
 irl=np.random.randn(int(3.5*SR))*np.exp(-np.arange(int(3.5*SR))/SR*1.6); irl/=np.sqrt(np.sum(irl**2))
 hall=np.convolve(dhak()[:int(0.8*SR)],irl)*0.5
-for b in [77.69,78.89,80.09]: add(hall,b,g=0.3)
+add(boom(),77.15,g=0.22)
 from scipy.signal import butter,sosfiltfilt
 out=sosfiltfilt(butter(2,35,'highpass',fs=SR,output='sos'),out,axis=0)
 out*=0.9/np.abs(out).max(); sf.write('score.wav',out.astype(np.float32),SR); print('ok',TOT)

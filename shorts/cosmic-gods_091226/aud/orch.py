@@ -1,6 +1,6 @@
 # Orchestral layer (womb way): pretty_midi notes per act -> fluidsynth FluidR3_GM
 import pretty_midi as pm, json, numpy as np
-TL=json.load(open('../vo/timeline.json')); L={l['n']:l for l in TL['lines']}; T=lambda n:L[n]['start']; TOT=TL['total']
+TL=json.load(open('../vo/timeline.json')); TOT=TL['total']; L={l['n']:l for l in TL['lines']}; NN=lambda n:L[n]['start']; OLD={1:NN(1),2:NN(2),3:NN(3),4:NN(4),5:NN(4)+2,6:NN(4)+3.5,7:NN(5),8:NN(6),9:NN(7),10:NN(8),11:NN(11),12:61.3,13:66.6,14:NN(13),15:NN(14)}; T=lambda n:OLD[n]
 m=pm.PrettyMIDI(initial_tempo=60)
 def inst(prog,name,drum=False):
     i=pm.Instrument(program=prog,is_drum=drum,name=name); m.instruments.append(i); return i
@@ -32,7 +32,7 @@ for j in range(15):
     s=T(12)+2.0+j*0.34; ce.notes.append(pm.Note(velocity=60,pitch=majp[j%6]+(12 if j>8 else 0),start=s,end=s+1.0))
 chord(hn,[N('D3'),N('A3'),N('D4'),N('F#4')],T(14)-0.05,TOT-0.8,85); swell(hn,T(14)-0.05,T(14)+1.5,70,120)
 tp.notes.append(pm.Note(velocity=115,pitch=N('D2'),start=T(14)-0.1,end=T(14)+2))
-for i in m.instruments: swell(i,77.39,78.09,110,0,8) if i.name!='timpani' else None
+for i in m.instruments: swell(i,77.3,78.4,110,0,8) if i.name!='timpani' else None
 
 # bansuri-like motif (GM 73 flute): theme after the hook, again in the third sign, full on the Aha
 fl=inst(73,'flute')
