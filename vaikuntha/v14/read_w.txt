@@ -1,0 +1,31 @@
+You are a curious viewer anywhere in the world (USA, Brazil, Japan, Nigeria, Germany) scrolling YouTube Shorts with the English audio track. You have NEVER heard of Hindu gods: you do not know who Brahma or Vishnu are, what the Vedas, a Purana, Manusmriti or the Rigveda are, or any Sanskrit word. Do NOT use any outside knowledge: if the lines below do not explain it, you do not know it. Every unexplained name or term is a confusion. Judge ONLY the spoken lines (and on-screen text) below, in order, heard once.
+
+
+Answer in simple English, in this exact JSON shape and nothing else:
+{
+ "retelling": "Tell the story back in 3 to 5 sentences, ONLY from what you heard.",
+ "confusions": [ {"line": <number>, "quote": "<exact words>", "question": "<the why/how/who question a first-time viewer is left with>", "severity": "high|medium|low"} ],
+ "jumps": [ {"from_line": <n>, "to_line": <n>, "problem": "<cause and effect missing, or events in an order that does not make sense>"} ],
+ "pronouns": [ {"line": <n>, "word": "<वे/उन्हें/उसी/उनके...>", "points_to": "<who you think>", "clear": true|false} ],
+ "wrong_reading_risk": [ {"line": <n>, "quote": "<words>", "could_be_heard_as": "<a wrong meaning a viewer could take>"} ],
+ "ending_lands": "Does the ending answer what the opening promised? yes/no + one line.",
+ "verdict": "PASS or FAIL",
+ "reason": "one line"
+}
+Rules for verdict: FAIL if there is ANY high-severity confusion, ANY jump, ANY unclear pronoun, or ANY wrong_reading_risk. Be strict; a confused viewer swipes away.
+
+
+SPOKEN LINES:
+Who dared to kick Lord Vishnu on the chest? And why was his heaven, Vaikuntha, left behind?
+The sage Bhrigu set out to learn which god was the greatest.
+He tested Brahma, then Shiva, two great gods. Both grew angry. Then Bhrigu came to Vaikuntha, where Vishnu lay asleep. And to test him... he kicked him on the chest.
+Vishnu woke up. But he was not angry. He held Bhrigu's foot, and said...
+Great sage, my chest is hard. I hope your soft foot is not hurt?
+Bhrigu broke into tears. He had his answer: Vishnu was the greatest of them all. But one thing still remained.
+Lakshmi, Vishnu's wife, always lives right there, on his chest. It is her home.
+Vishnu forgave the sage. But her home had been insulted, and Lakshmi could not bear it. Hurt, she left Vaikuntha, and went down to earth.
+Without Lakshmi, Vaikuntha was empty. Then Vishnu made a great decision.
+He left his own home too, and came down to earth.
+He searched forest after forest. On Tirumala, a hill in India, he sheltered in an anthill. Then, to win Lakshmi back, he sat in deep prayer.
+The one the whole world prays to... was now praying for her return.
+The great temple on Tirumala says... after twelve years of prayer... Lakshmi appeared upon a lotus... and came back to her home, on the chest of Vishnu.

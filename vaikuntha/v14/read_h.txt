@@ -1,0 +1,31 @@
+You are a Hindi-speaking viewer scrolling YouTube Shorts on your phone. You know only the names Brahma, Vishnu, Shiva and "the Vedas", nothing else about them, and you have NEVER heard this story. Do NOT use any outside knowledge: if the lines below do not say it, you do not know it. Judge ONLY the spoken lines (and on-screen text) below, in order, heard once.
+
+
+Answer in simple English, in this exact JSON shape and nothing else:
+{
+ "retelling": "Tell the story back in 3 to 5 sentences, ONLY from what you heard.",
+ "confusions": [ {"line": <number>, "quote": "<exact words>", "question": "<the why/how/who question a first-time viewer is left with>", "severity": "high|medium|low"} ],
+ "jumps": [ {"from_line": <n>, "to_line": <n>, "problem": "<cause and effect missing, or events in an order that does not make sense>"} ],
+ "pronouns": [ {"line": <n>, "word": "<वे/उन्हें/उसी/उनके...>", "points_to": "<who you think>", "clear": true|false} ],
+ "wrong_reading_risk": [ {"line": <n>, "quote": "<words>", "could_be_heard_as": "<a wrong meaning a viewer could take>"} ],
+ "ending_lands": "Does the ending answer what the opening promised? yes/no + one line.",
+ "verdict": "PASS or FAIL",
+ "reason": "one line"
+}
+Rules for verdict: FAIL if there is ANY high-severity confusion, ANY jump, ANY unclear pronoun, or ANY wrong_reading_risk. Be strict; a confused viewer swipes away.
+
+
+SPOKEN LINES:
+विष्णु जी की छाती पर लात मारने की हिम्मत किसने की... और वैकुंठ क्यों छूट गया?
+हुआ यूँ... ऋषि भृगु ये जानने निकले... कि देवों में सबसे बड़ा कौन है।
+ब्रह्मा जी को परखा, शिव जी को परखा... दोनों को क्रोध आ गया। फिर भृगु वैकुंठ पहुँचे... जहाँ विष्णु जी सो रहे थे... और उन्हें परखने के लिए... उनकी छाती पर लात मार दी।
+विष्णु जी उठे... पर क्रोध नहीं किया... भृगु का पैर थामकर बोले...
+मुनिवर... मेरी छाती कठोर है... आपके कोमल पैर को चोट तो नहीं लगी?
+भृगु रो पड़े... उन्हें उत्तर मिल गया था, सबसे बड़े विष्णु जी हैं। पर एक बात... अभी बाकी थी।
+विष्णु जी की छाती... उनकी पत्नी, लक्ष्मी जी का घर है।
+विष्णु जी ने तो क्षमा कर दिया... पर अपने घर का ये अपमान, लक्ष्मी जी सह न पाईं। वो रूठ गईं... और वैकुंठ छोड़कर, धरती पर चली गईं।
+लक्ष्मी जी के बिना... वैकुंठ सूना हो गया। और तब विष्णु जी ने... एक बड़ा निर्णय लिया।
+वो भी अपना घर छोड़कर... धरती पर उतर आए।
+वन वन खोजा... तिरुमला पर्वत पर, चींटियों की एक बाँबी में रहे... फिर लक्ष्मी जी को पाने के लिए, तप करने लगे।
+जिनके लिए पूरा संसार तप करता है... आज वो किसी के लिए तप कर रहे थे।
+तिरुमला मंदिर की मान्यता है... बारह वर्ष की तपस्या के बाद... लक्ष्मी जी कमल पर प्रकट हुईं... और लौट आईं अपने घर... विष्णु जी की छाती पर।
